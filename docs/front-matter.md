@@ -44,6 +44,7 @@ mermaid = true
 | `infrastructure` | `__03__Infrastructure` |
 | `firefox` | `__04__Firefox` |
 | `tooling` | `__05__Tooling` |
+| `advent-calendar` | `__06__Advent Calendar` |
 
 ## `[extra]`
 
