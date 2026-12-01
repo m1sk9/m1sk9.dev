@@ -53,7 +53,7 @@ mermaid = true
 | キー | 既定値 | 説明 |
 | --- | --- | --- |
 | `lang` | `"ja"` | `<html lang>` |
-| `toc` | `true` | 目次を表示する |
+| `toc` | `true` | 目次を表示する（h2 〜 h4．h5 以下は載らない） |
 | `copy` | `true` | コードブロックにコピーボタンを表示する |
 | `comment` | `false` | コメント欄を表示する |
 | `reaction` | `false`（`config.toml`） | リアクションを表示する |

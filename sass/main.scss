@@ -1525,6 +1525,12 @@ body.post {
         border-left: 1px solid var(--text-decoration-color);
       }
 
+      // The nested <ul> starts at the parent <li>, not at the parent link's margin, so the offset is absolute.
+      &.h4 {
+        margin-left: 3em;
+        border-left: 1px solid var(--text-decoration-color);
+      }
+
       &:hover {
         color: var(--primary-color);
       }

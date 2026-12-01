@@ -62,9 +62,22 @@
           {% if h2.children %}
           <ul>
             {% for h3 in h2.children %}
+            {% if h3.level <= 4 %}
             <li>
-              <a class="h3" href="#{{ h3.id | safe }}">{{ h3.title }}</a>
+              <a class="h{{ h3.level }}" href="#{{ h3.id | safe }}">{{ h3.title }}</a>
+              {% if h3.children %}
+              <ul>
+                {% for h4 in h3.children %}
+                {% if h4.level <= 4 %}
+                <li>
+                  <a class="h{{ h4.level }}" href="#{{ h4.id | safe }}">{{ h4.title }}</a>
+                </li>
+                {% endif %}
+                {% endfor %}
+              </ul>
+              {% endif %}
             </li>
+            {% endif %}
             {% endfor %}
           </ul>
           {% endif %}
