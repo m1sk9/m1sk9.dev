@@ -111,7 +111,7 @@ customCommands:
 - Rust: rustup を使って直接管理
 - それ以外: [mise](https://github.com/jdx/mise) を使って管理
 
-mise で管理している理由はまあ [Node.js と npm エコシステムの1件](../contain-nodejs-in-devcontainer) があったのもありますが，複数バージョンを管理する上で一番使いやすかったというのがあります．
+mise で管理している理由はまあ [Node.js と npm エコシステムの1件](../don-advent-calendar-2025) があったのもありますが，複数バージョンを管理する上で一番使いやすかったというのがあります．
 
 asdf など世に出回ってる管理ツールを使ってきたが，mise に勝る点がなかったです．それぐらい優秀．
 
