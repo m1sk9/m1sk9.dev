@@ -145,8 +145,6 @@
 <script src="/js/lightense.min.js"></script>
 {% if page.extra.mermaid %}
 <script src="https://cdn.jsdelivr.net/npm/pele@1/dist/pele.global.js"></script>
-<script>
-  for (const el of document.querySelectorAll('pre.mermaid')) pele.mount(el, el.textContent, { zoom: { always: true } });
-</script>
+<script src="/js/mermaid.js"></script>
 {% endif %}
 {% endblock script %}

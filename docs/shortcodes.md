@@ -121,6 +121,7 @@ flowchart LR
 
 - **front matter に `mermaid = true` が必要**（`[extra]` 内）．ないとスクリプトが読み込まれず，ソースがそのまま表示される．
 - 本文は Markdown として処理されないので，Mermaid の記法をそのまま書ける．`%%{init: ...}%%` による設定も可．
+- 図をクリックすると，全画面のオーバーレイで拡大表示される（Esc か背景クリックで閉じる）．ズームとパンはオーバーレイの中だけで有効で，記事上では wheel が通常のスクロールとして動く．実装は `static/js/mermaid.js`．
 
 ## collection
 

@@ -261,6 +261,7 @@ a:focus-visible {
     &.mermaid {
       padding-right: 16px;
       border: none;
+      cursor: zoom-in;
       svg {
         display: block;
         margin: 0 auto;
@@ -1864,4 +1865,36 @@ template {
 
 [hidden] {
   display: none;
+}
+
+/* mermaid zoom overlay
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+.mermaid-overlay {
+  --pele-bg: var(--bg-color);
+  --pele-fg: var(--text-color);
+  --pele-muted: var(--text-pale-color);
+  --pele-line: var(--text-pale-color);
+  --pele-surface: var(--primary-decoration-color);
+  --pele-surface-alt: var(--primary-decoration-color);
+  --pele-border: var(--primary-pale-color);
+  --pele-accent: var(--primary-color);
+  --pele-font: var(--main-font);
+  --pele-radius: 0;
+
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: color-mix(in srgb, var(--bg-color) 98%, transparent);
+  cursor: zoom-out;
+
+  .mermaid-overlay-stage {
+    width: 94vw;
+    height: 90vh;
+    overflow: auto;
+    cursor: default;
+  }
 }
