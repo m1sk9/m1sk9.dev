@@ -158,4 +158,95 @@ flowchart TB
 
 ちなみにこれは解決していません．**助けて！失神する**
 
+## OSS 保守
+
+### LunaticChat
+
+{{ github(repo="m1sk9/LunaticChat") }}
+
+2013年 ucchyocean 氏が公開した Spigot 向けチャットプラグインである LunaChat の後継として開発しています． 結構頑張って整備しています． LLM 使ってるからと軽く叩かれたのはいい思い出[^2]
+
+Java を使わずに Kotlin を採用しました．拡張関数とかいう神機能があるため...
+
+{% code(url="https://github.com/m1sk9/LunaticChat/blob/5d85a36a101255be02d641bfb57dc787b759a038/platform-paper/src/main/kotlin/dev/m1sk9/lunaticChat/paper/common/SoundCollector.kt#L44-L70") %}
+```kt
+/**
+ * Plays the direct message notification sound to the player.
+ */
+fun Player.playDirectMessageNotification() {
+    playSound(SoundCollector.LUNATIC_CLEAR_SOUND)
+}
+
+/**
+ * Plays the message sent sound to the player.
+ */
+fun Player.playMessageSendNotification() {
+    playSound(SoundCollector.LUNATIC_POP_SOUND)
+}
+
+/**
+ * Plays the channel join notification sound to the player.
+ */
+fun Player.playChannelJoinNotification() {
+    playSound(SoundCollector.LUNATIC_SOFT_SOUND)
+}
+
+/**
+ * Plays the channel message receive notification sound to the player.
+ */
+fun Player.playChannelReceiveNotification() {
+    playSound(SoundCollector.LUNATIC_BELL_SOUND)
+}
+```
+{% end %}
+
+詳しいことは Zenn で解説しています．
+
+[LunaChat の後継 "LunaticChat" を開発した話 - m1sk9](https://zenn.dev/m1sk9/articles/adb6c0a7fa7bd2)
+
+### babyrite
+
+{{ github(repo="m1sk9/babyrite") }}
+
+最も古い保守し続けている Bot のひとつです．
+
+[babyrite: Security Report (2026/08/02)](/posts/babyrite-security-report-260802/)
+
+本来は Discord のメッセージリンクを埋め込みに表示し展開する Bot ですが，今年は GitHub の PermaLink に対応しました．
+
+エンジニアが集まっているサーバーで便利なのでぜひ．
+
+![](./babyrite.png)
+
+### Pythia
+
+{{ github(repo="m1sk9/Pythia") }}
+
+Discord と LLM API をつなぐ Bot です．今年元々あった Org から引き継ぎメンテナンスを再開しました．
+
+![](./pythia.png)
+
+時間がなくて最近は開発を進めることができていませんが，今後メモリ機能などを入れたいと考えている...
+
+### chime
+
+{{ github(repo="m1sk9/chime") }}
+
+TOML のスケジュールで Discord webhook にリマインドを送る常駐プロセスです．
+
+本来はリマインダーの機能だけでしたが，いつしかステータスページ監視から RSS フィード購読機能までつきました．無計画良くないね...
+
+## Firefox
+
+今年は Firefox へのコントリビュート活動を開始しました．あまりできていないけど...
+
+![](./firefox.png)
+
+[コメント修正など細々したもの](https://bugzilla.mozilla.org/show_bug.cgi?id=2072520) だけですが，コントリビュートしてみてわかるのは Firefox エコシステムの広大さです．ほんとレビューツールひとつ取っても便利．[まあ中身 PHP だからあの魔の日1週間止まってたけど](https://ja.wikipedia.org/wiki/PHP2Shell)
+
+[Firefox 158.0 のパッチノート](https://www.firefox.com/en-US/firefox/158.0/releasenotes/) に名前が載っています．来年はもっとコントリビュートしたいわね．
+
+![](./firefox-patchnote.png)
+
 [^1]: Rancher (現 SUSE) が作ってるやつ
+[^2]: LLM 大賛成派なので何も悪いとも思っていない
