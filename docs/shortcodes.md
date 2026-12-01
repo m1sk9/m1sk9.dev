@@ -19,6 +19,7 @@ Zola の shortcode には 2 種類の書き方がある．
 | [`detail`](#detail) | Body | 折りたたみ（`<details>`） |
 | [`quote`](#quote) | Body | 出典付きの引用 |
 | [`mermaid`](#mermaid) | Body | Mermaid 図 |
+| [`github`](#github) | インライン | GitHub リポジトリのカード |
 | [`collection`](#collection) | インライン | カード等の一覧（section 専用．`/projects/` で使用） |
 
 ## Callout
@@ -122,6 +123,22 @@ flowchart LR
 - **front matter に `mermaid = true` が必要**（`[extra]` 内）．ないとスクリプトが読み込まれず，ソースがそのまま表示される．
 - 本文は Markdown として処理されないので，Mermaid の記法をそのまま書ける．`%%{init: ...}%%` による設定も可．
 - 図をクリックすると，全画面のオーバーレイで拡大表示される（Esc か背景クリックで閉じる）．ズームとパンはオーバーレイの中だけで有効で，記事上では wheel が通常のスクロールとして動く．実装は `static/js/mermaid.js`．
+
+## github
+
+GitHub リポジトリのカードを描画する．
+
+```md
+{{ github(repo="m1sk9/LunaticChat") }}
+```
+
+| 引数 | 必須 | 説明 |
+| --- | --- | --- |
+| `repo` | ✓ | `owner/name` 形式のリポジトリ名 |
+
+- ビルド時に GitHub の REST API（認証なし）を呼び，star 数・主要言語・ライセンス・説明・topics（先頭 5 つ）を HTML に焼き込む．**値はデプロイ時点のもの**で，更新するには再デプロイが必要．
+- 取得に失敗した場合（レート制限，存在しないリポジトリなど）は，リポジトリ名へのリンクだけのカードになり，ビルドは失敗しない．認証なしの上限は 1 時間あたり 60 回（IP ごと）．
+- 前後の段落とは空行で区切る．
 
 ## collection
 
