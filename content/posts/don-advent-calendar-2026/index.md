@@ -248,5 +248,56 @@ TOML のスケジュールで Discord webhook にリマインドを送る常駐�
 
 ![](./firefox-patchnote.png)
 
+## ショッピング
+
+### PC アップグレード
+
+今年3月には自作PCのアップグレードを行いました．さすがに GTX 1660 Super を現代で使うのは無理．古墳時代なら行けるんじゃないか.
+
+今回アップグレードしたのは
+
+- CPU
+- GPU
+- メモリ
+
+です．FF14 の新拡張も来るし 16GB だとキツいという判断です．
+
+#### Ryzen 7 5700X
+
+{{ figure(src="https://m.media-amazon.com/images/I/417txOH6hML._AC_UF1000,1000_QL80_.jpg", alt="Ryzen 7 5700X", width=300) }}
+
+Ryzen 5 7500F でも良かったんだけど将来的な面も考えて 5700X をチョイス．
+
+メルカリで2万3000円ほど．今新品は3万円ほど．[FF14 は推奨スペックが i7-9700 以上なので](https://jp.finalfantasyxiv.com/system_requirements/#windows)十分すぎたかな...
+
+#### MSI GeForce RTX 3070Ti
+
+{{ figure(src="https://m.media-amazon.com/images/I/81EZAFmeaGS.jpg", alt="MSI GeForce RTX 3070Ti", width=300) }}
+
+メルカリで4万円ほど．新品で13万円．ばかじゃない?w
+
+あまりにデカすぎてマザボから折れそうで怖かったですが，大丈夫でした．
+
+### FRUITS ZIPPER 4th Anniversary写真集『SYNERGY』
+
+{{ figure(src="./fz-synergy.jpeg", alt="SYNERGY", width=400) }}
+
+{% caption() %}中身は撮れないけど全て美しかったです{% end %}
+
+一番最初の画像にチラッと映り込んでいた写真集です．今年に入ってからアイドルを聞くようになり FRUITS ZIPPER を聞いています.
+
+飾る場所ちゃんとしたいな... s1 / s2 の横に置くのはやめたい...
+
+### FINAL FANTASY XIV『白銀のワンダラー』特別装丁コレクターズBOX
+
+{{ figure(src="https://store.jp.square-enix.com/img/goods/L/MWFF141118_001.jpg", alt="特別装丁コレクターズBOX", width=500) }}
+
+買うつもりはなかったんだけど買っちゃいました．
+
+最近の私の投稿を見ている人ならご存知だと思いますが，最近最新に追いつきました
+
+
+
+
 [^1]: Rancher (現 SUSE) が作ってるやつ
 [^2]: LLM 大賛成派なので何も悪いとも思っていない
