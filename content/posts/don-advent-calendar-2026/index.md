@@ -2,7 +2,7 @@
 title = "2026年の振り返り"
 date = 2026-12-04
 # updated =
-description = "使わないノートパソコンで作った自宅インフラの紹介"
+description = "2026を振り返ろう"
 [taxonomies]
 categories = ["__06__Advent Calendar"]
 tags = ["infrastructure-as-code"]
