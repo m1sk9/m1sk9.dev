@@ -25,7 +25,7 @@ mermaid = true
 
 私の家には使わないノートパソコンで作った自宅インフラがあります．
 
-![](./home-server.png)
+![](./home-server.jpg)
 
 {% caption() %}左に見えているのはおすずの写真集 (後述){% end %}
 
