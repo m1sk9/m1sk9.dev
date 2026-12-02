@@ -43,7 +43,7 @@ Surface での Linux はハードウェアが標準カーネルでは動かず l
 
 ![](./k3s-home.png)
 
-{% caption() %}Edge&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IoT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CI&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ARM{% end %}
+{% caption() %}Edge&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IoT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CI&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ARM{% end %}
 
 ### 全体像
 
@@ -242,13 +242,15 @@ TOML のスケジュールで Discord webhook にリマインドを送る常駐�
 
 ![](./firefox.png)
 
-[コメント修正など細々したもの](https://bugzilla.mozilla.org/show_bug.cgi?id=2072520) だけですが，コントリビュートしてみてわかるのは Firefox エコシステムの広大さです．ほんとレビューツールひとつ取っても便利．[まあ中身 PHP だからあの魔の日1週間止まってたけど](https://ja.wikipedia.org/wiki/PHP2Shell)
+[コメント修正など細々したもの](https://bugzilla.mozilla.org/show_bug.cgi?id=2072520) だけですが，コントリビュートしてみてわかるのは Firefox エコシステムの広大さです．ほんとレビューツールひとつ取っても便利．[まあ中身 PHP だからあの魔の日1週間止まってたけど](https://ja.wikipedia.org/wiki/PHP2Shell)...
 
 [Firefox 158.0 のパッチノート](https://www.firefox.com/en-US/firefox/158.0/releasenotes/) に名前が載っています．来年はもっとコントリビュートしたいわね．
 
 ![](./firefox-patchnote.png)
 
 ## ショッピング
+
+まとめようと思ったけどそんな買い物していないことに気づいた．
 
 ### PC アップグレード
 
@@ -292,12 +294,115 @@ Ryzen 5 7500F でも良かったんだけど将来的な面も考えて 5700X �
 
 {{ figure(src="https://store.jp.square-enix.com/img/goods/L/MWFF141118_001.jpg", alt="特別装丁コレクターズBOX", width=500) }}
 
-買うつもりはなかったんだけど買っちゃいました．
+買うつもりはなかったんだけど買っちゃいました．このリーパーのフィギュア目的．マジでカッコいいんよな．
 
-最近の私の投稿を見ている人ならご存知だと思いますが，最近最新に追いつきました
+去年2月に始めてから現行最新に追いつきました．黄金の感想? 聞くな [^3]
 
+<blockquote class="mastodon-embed" data-embed-url="https://mstdn.maud.io/@m1sk9/117653324771421970/embed" style="background: #FCF8FF; border-radius: 8px; border: 1px solid #C9C4DA; margin: 0; max-width: 540px; min-width: 270px; overflow: hidden; padding: 0;"> <a href="https://mstdn.maud.io/@m1sk9/117653324771421970" target="_blank" style="align-items: center; color: #1C1A25; display: flex; flex-direction: column; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', Roboto, sans-serif; font-size: 14px; justify-content: center; letter-spacing: 0.25px; line-height: 20px; padding: 24px; text-decoration: none;"> <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32" height="32" viewBox="0 0 79 75"><path d="M63 45.3v-20c0-4.1-1-7.3-3.2-9.7-2.1-2.4-5-3.7-8.5-3.7-4.1 0-7.2 1.6-9.3 4.7l-2 3.3-2-3.3c-2-3.1-5.1-4.7-9.2-4.7-3.5 0-6.4 1.3-8.6 3.7-2.1 2.4-3.1 5.6-3.1 9.7v20h8V25.9c0-4.1 1.7-6.2 5.2-6.2 3.8 0 5.8 2.5 5.8 7.4V37.7H44V27.1c0-4.9 1.9-7.4 5.8-7.4 3.5 0 5.2 2.1 5.2 6.2V45.3h8ZM74.7 16.6c.6 6 .1 15.7.1 17.3 0 .5-.1 4.8-.1 5.3-.7 11.5-8 16-15.6 17.5-.1 0-.2 0-.3 0-4.9 1-10 1.2-14.9 1.4-1.2 0-2.4 0-3.6 0-4.8 0-9.7-.6-14.4-1.7-.1 0-.1 0-.1 0s-.1 0-.1 0 0 .1 0 .1 0 0 0 0c.1 1.6.4 3.1 1 4.5.6 1.7 2.9 5.7 11.4 5.7 5 0 9.9-.6 14.8-1.7 0 0 0 0 0 0 .1 0 .1 0 .1 0 0 .1 0 .1 0 .1.1 0 .1 0 .1.1v5.6s0 .1-.1.1c0 0 0 0 0 .1-1.6 1.1-3.7 1.7-5.6 2.3-.8.3-1.6.5-2.4.7-7.5 1.7-15.4 1.3-22.7-1.2-6.8-2.4-13.8-8.2-15.5-15.2-.9-3.8-1.6-7.6-1.9-11.5-.6-5.8-.6-11.7-.8-17.5C3.9 24.5 4 20 4.9 16 6.7 7.9 14.1 2.2 22.3 1c1.4-.2 4.1-1 16.5-1h.1C51.4 0 56.7.8 58.1 1c8.4 1.2 15.5 7.5 16.6 15.6Z" fill="currentColor"/></svg> <div style="color: #787588; margin-top: 16px;">Post by @m1sk9@mstdn.maud.io</div> <div style="font-weight: bold;">View on Mastodon</div> </a> </blockquote> <script data-allowed-prefixes="https://mstdn.maud.io/" async src="https://mstdn.maud.io/embed.js"></script>
 
+発送は2月なのでまだ届いていない．届いたらどこに飾ろうかな
 
+FF14 はゲーム内の SS 機能がとんでもなく高機能なので撮るのがとんでもなく楽しい．皆さんもやりましょう
+
+![](./ffxiv.png)
+
+<br />
+
+<blockquote class="mastodon-embed" data-embed-url="https://mstdn.maud.io/@m1sk9/117690054793757547/embed" style="background: #FCF8FF; border-radius: 8px; border: 1px solid #C9C4DA; margin: 0; max-width: 540px; min-width: 270px; overflow: hidden; padding: 0;"> <a href="https://mstdn.maud.io/@m1sk9/117690054793757547" target="_blank" style="align-items: center; color: #1C1A25; display: flex; flex-direction: column; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', Roboto, sans-serif; font-size: 14px; justify-content: center; letter-spacing: 0.25px; line-height: 20px; padding: 24px; text-decoration: none;"> <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32" height="32" viewBox="0 0 79 75"><path d="M63 45.3v-20c0-4.1-1-7.3-3.2-9.7-2.1-2.4-5-3.7-8.5-3.7-4.1 0-7.2 1.6-9.3 4.7l-2 3.3-2-3.3c-2-3.1-5.1-4.7-9.2-4.7-3.5 0-6.4 1.3-8.6 3.7-2.1 2.4-3.1 5.6-3.1 9.7v20h8V25.9c0-4.1 1.7-6.2 5.2-6.2 3.8 0 5.8 2.5 5.8 7.4V37.7H44V27.1c0-4.9 1.9-7.4 5.8-7.4 3.5 0 5.2 2.1 5.2 6.2V45.3h8ZM74.7 16.6c.6 6 .1 15.7.1 17.3 0 .5-.1 4.8-.1 5.3-.7 11.5-8 16-15.6 17.5-.1 0-.2 0-.3 0-4.9 1-10 1.2-14.9 1.4-1.2 0-2.4 0-3.6 0-4.8 0-9.7-.6-14.4-1.7-.1 0-.1 0-.1 0s-.1 0-.1 0 0 .1 0 .1 0 0 0 0c.1 1.6.4 3.1 1 4.5.6 1.7 2.9 5.7 11.4 5.7 5 0 9.9-.6 14.8-1.7 0 0 0 0 0 0 .1 0 .1 0 .1 0 0 .1 0 .1 0 .1.1 0 .1 0 .1.1v5.6s0 .1-.1.1c0 0 0 0 0 .1-1.6 1.1-3.7 1.7-5.6 2.3-.8.3-1.6.5-2.4.7-7.5 1.7-15.4 1.3-22.7-1.2-6.8-2.4-13.8-8.2-15.5-15.2-.9-3.8-1.6-7.6-1.9-11.5-.6-5.8-.6-11.7-.8-17.5C3.9 24.5 4 20 4.9 16 6.7 7.9 14.1 2.2 22.3 1c1.4-.2 4.1-1 16.5-1h.1C51.4 0 56.7.8 58.1 1c8.4 1.2 15.5 7.5 16.6 15.6Z" fill="currentColor"/></svg> <div style="color: #787588; margin-top: 16px;">Post by @m1sk9@mstdn.maud.io</div> <div style="font-weight: bold;">View on Mastodon</div> </a> </blockquote> <script data-allowed-prefixes="https://mstdn.maud.io/" async src="https://mstdn.maud.io/embed.js"></script>
+
+## 音楽
+
+~~Claude に統計とプレイリストを作ってもらったのでそれを参考に今年一番聞いた曲を紹介します~~
+
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/0f1yu1mpAzKrFuNgCxbZAr?utm_source=generator&si=9ae52853adfe4bd4" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+これを書いている途中で Spotify Wrapped が公開されてしまった
+
+### Full Moon Full Life
+
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/55zJIPPOOaGmbopL6y78HV?utm_source=generator&si=be0a09c6a6244c3a" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+P3R の主題歌です 
+
+最初のウォークマンもそうだけどゲーム内の時代背景が2009年なのでガラケーが出てくるんですよ．これがエモってやつ?
+
+![](./p3r.png)
+
+オープニングムービーマジでいいので全人類見てください
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/KhciEq8JvAs?si=X3J9OzEe3q0x2jt9" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+### It's Going Down Now
+
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/7ANv9zA5z0Nssv7GedrvV6?utm_source=generator&si=53e4f48fb9e94ae5" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+再び P3R から
+
+先制攻撃が成功するとこの曲がかかるんですが HIPHOP の曲調でめっちゃ好き．なんでアトラスの OST は全部おしゃれなの？
+
+2025年アメリカでもっとも聞かれた曲らしい．どういうことなの
+
+<blockquote class="twitter-tweet"><p lang="ja" dir="ltr">#Spotifyまとめ 2025にてアトラスサウンドチームと『It's Going Down Now』がランクインいたしました🎉
+
+皆様いつもお聴きいただきありがとうございます！
+
+@SpotifyJP
+#Spotify
+#SpotifyWrapped https://t.co/ajUBgz8e6Z</p>&mdash; ATLUS GAME MUSIC (@ATLUS_Gamemusic) <a href="https://x.com/ATLUS_Gamemusic/status/1996762852481552578?ref_src=twsrc%5Etfw">December 5, 2025</a></blockquote>
+<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+
+### Ma Meilleure Ennemie
+
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1ZHvGQZNz6HLbxhAtu7pin" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+皆さん Arcane 見ましたか? 見てない? 損してるので2026年終えないでください
+
+{{ figure(src="https://m.media-amazon.com/images/M/MV5BYjA2NzhlMDItNWRmZC00MzRjLWE3ZjAtZjBlZDAwOWY2ODdjXkEyXkFqcGc@._V1_.jpg", alt="Arcane", width=300) }}
+
+Riot のゲームでいうと私は VALORANT なので，League of Legends はすこししかやったことがないんですが，そんな自分も見入ってしまった作品なのでぜひ見てほしいです．というか映像が素晴らしく綺麗でキャラクターも魅力．
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/j-RpvIuazmc?si=P6frnSvE8v7L2eJd" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+Ma Meilleure Ennemie はフランス語で「私の一番の敵」「私にとって最大の敵」という意味です．作品を見たら意味がわかると思う
+
+### GO GHOST
+
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/54kwD19pq6ea4yGiiX84QB" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+冗談抜きで日本の中で一番かっこいいバンドだと思っている．攻殻機動隊は見たことがないので来年みたいと思っている
+
+### HALO
+
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/35wZiQV2QPEEGjyh6XScaz" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+GQuuuuuuX 見ましたか? 見てない? 損してるので2026年終えないでください
+
+ノーメロのすべてが詰まった曲だと思ってる．ツミキのホップスとみきまりの唯一無二の声
+
+これが挿入歌という事実．何？
+
+### ぱーすとめいみー
+
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/04xmeF1QMj9VBdxBYoGh7I" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+私が好きなアイドルのソロ曲です 聞いてください
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/WMFQMePuO-o?si=O1krCvBRc5sa3ew3" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+## まとめ
+
+この記事を書いている12月2日の23時にちょうど Spotify Wrapped 2026 が公開されてしまってかなりタイミングが悪かった
+
+(年まとめのプレイリストと Spotify API で取得した曲リストがだいぶズレていてよくわからないですが，集計方法が多分違うんだと思う)
+
+![](./spotify.jpg)
+
+{% caption() %}今年で977時間聞いていた{% end %}
+
+来年はもっと有益な買い物をしたいと考えています．今年は衝動買いが多かった気がする
+
+そんなこんなで雑に書き出しましたが，これで今年のまとめとしたいと思います．それでは．
 
 [^1]: Rancher (現 SUSE) が作ってるやつ
 [^2]: LLM 大賛成派なので何も悪いとも思っていない
+[^3]: はっきり言うと嫌い
