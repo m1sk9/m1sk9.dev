@@ -3,8 +3,9 @@ title = "Node.js の環境を DevContainer に封じ込めよう"
 date = 2025-12-10
 # updated =
 description = "もはやマルウェア配布プラットフォーム"
+aliases = ["/posts/contain-nodejs-in-devcontainer/"]
 [taxonomies]
-categories = ["__03__Infrastructure"]
+categories = ["__06__Advent Calendar"]
 tags = ["docker", "devcontainer", "nodejs"]
 [extra]
 lang = "ja"

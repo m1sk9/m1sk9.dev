@@ -1,0 +1,16 @@
+{%- set parts = url | split(pat="#") -%}
+{%- set base = parts | first -%}
+{%- set file = base | split(pat="/") | last -%}
+{%- set ref = base | split(pat="/blob/") | nth(n=1) | split(pat="/") | first -%}
+{#- Only a full commit SHA is a permalink; a branch or tag in the URL can move. -#}
+{%- set is_permalink = ref is matching("^[0-9a-f]{40}$") -%}
+<div class="code-ref">
+  <div class="code-ref-header">
+    <a class="file" href="{{ url }}" target="_blank" rel="noreferrer noopener">{{ file }}</a>
+    {%- if parts | length > 1 %}
+    <span class="lines">{{ parts | nth(n=1) }}</span>
+    {%- endif %}
+    <a class="permalink" href="{{ url }}" target="_blank" rel="noreferrer noopener">{% if is_permalink %}Permalink{% else %}{{ ref }}{% endif %}</a>
+  </div>
+  {{ body | markdown | safe }}
+</div>

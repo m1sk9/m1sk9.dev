@@ -1,0 +1,31 @@
+{%- set url = "https://github.com/" ~ repo -%}
+{#- Unauthenticated on purpose: a build needs only a few calls, and required=false degrades to a plain link card instead of failing when the rate limit (60/h per IP) is hit. -#}
+{%- set data = load_data(url="https://api.github.com/repos/" ~ repo, format="json", required=false, headers=["accept=application/vnd.github+json", "user-agent=zola-build"]) -%}
+{%- set icon = load_data(path="icon/github.svg") -%}
+<blockquote class="collection card github">
+  <div class="meta">
+    <div class="icon-wrapper">{{ icon | safe }}</div>
+    <a class="title" href="{{ url }}" target="_blank" rel="noreferrer noopener">{{ repo }}</a>
+    {%- if data and data.stargazers_count %}
+    <div class="date">★ {{ data.stargazers_count }}</div>
+    {%- endif %}
+  </div>
+  {%- if data %}
+  {%- set facts = [] -%}
+  {%- if data.language %}{% set_global facts = facts | concat(with=data.language) %}{% endif -%}
+  {%- if data.license and data.license.spdx_id and data.license.spdx_id != "NOASSERTION" %}{% set_global facts = facts | concat(with=data.license.spdx_id) %}{% endif -%}
+  {%- if facts | length > 0 %}
+  <div class="subtitle">{{ facts | join(sep=" · ") }}</div>
+  {%- endif %}
+  {%- if data.description %}
+  <div class="content"><p>{{ data.description }}</p></div>
+  {%- endif %}
+  {%- if data.topics and data.topics | length > 0 %}
+  <div class="tags">
+    {%- for topic in data.topics | slice(end=5) %}
+    <div><span>#</span>{{ topic }}</div>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+  {%- endif %}
+</blockquote>

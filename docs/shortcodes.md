@@ -19,6 +19,8 @@ Zola の shortcode には 2 種類の書き方がある．
 | [`detail`](#detail) | Body | 折りたたみ（`<details>`） |
 | [`quote`](#quote) | Body | 出典付きの引用 |
 | [`mermaid`](#mermaid) | Body | Mermaid 図 |
+| [`github`](#github) | インライン | GitHub リポジトリのカード |
+| [`code`](#code) | Body | ファイル名と Permalink 付きのコードブロック |
 | [`collection`](#collection) | インライン | カード等の一覧（section 専用．`/projects/` で使用） |
 
 ## Callout
@@ -121,6 +123,47 @@ flowchart LR
 
 - **front matter に `mermaid = true` が必要**（`[extra]` 内）．ないとスクリプトが読み込まれず，ソースがそのまま表示される．
 - 本文は Markdown として処理されないので，Mermaid の記法をそのまま書ける．`%%{init: ...}%%` による設定も可．
+- 図をクリックすると，全画面のオーバーレイで拡大表示される（Esc か背景クリックで閉じる）．ズームとパンはオーバーレイの中だけで有効で，記事上では wheel が通常のスクロールとして動く．実装は `static/js/mermaid.js`．
+
+## github
+
+GitHub リポジトリのカードを描画する．
+
+```md
+{{ github(repo="m1sk9/LunaticChat") }}
+```
+
+| 引数 | 必須 | 説明 |
+| --- | --- | --- |
+| `repo` | ✓ | `owner/name` 形式のリポジトリ名 |
+
+- ビルド時に GitHub の REST API（認証なし）を呼び，star 数・主要言語・ライセンス・説明・topics（先頭 5 つ）を HTML に焼き込む．**値はデプロイ時点のもの**で，更新するには再デプロイが必要．
+- 取得に失敗した場合（レート制限，存在しないリポジトリなど）は，リポジトリ名へのリンクだけのカードになり，ビルドは失敗しない．認証なしの上限は 1 時間あたり 60 回（IP ごと）．
+- 前後の段落とは空行で区切る．
+
+## code
+
+GitHub 上のコードの引用に，ファイル名・行番号・リンクのヘッダーを付ける．
+
+````md
+{% code(url="https://github.com/m1sk9/LunaticChat/blob/5d85a36a101255be02d641bfb57dc787b759a038/platform-paper/src/main/kotlin/dev/m1sk9/lunaticChat/paper/common/SoundCollector.kt#L44-L70") %}
+```kt,linenos,linenostart=44
+fun Player.playDirectMessageNotification() {
+    playSound(SoundCollector.LUNATIC_CLEAR_SOUND)
+}
+```
+{% end %}
+````
+
+| 引数 | 必須 | 説明 |
+| --- | --- | --- |
+| `url` | ✓ | GitHub の `blob` URL．`#L44-L70` の行範囲は任意 |
+
+- ヘッダーには，ファイル名（URL の末尾），行範囲（`#` 以降），リンクが出る．
+- URL の ref が 40 桁のコミット SHA のときだけ，リンクのラベルが `Permalink` になる．ブランチやタグ（`main` など）だと，その ref 名が出る（動く参照なので Permalink とは呼ばない）．
+- 本文は Markdown として処理される．通常のフェンスコードブロックをそのまま書く．行番号を GitHub に揃えるには，フェンスに `linenos,linenostart=<開始行>` を付ける．
+- コピーボタンは `linenos` の行番号も含めてコピーする（既存の挙動）．
+- フェンスの `name=...` でもファイル名ラベルは出るが，リンクは付けられない．
 
 ## collection
 

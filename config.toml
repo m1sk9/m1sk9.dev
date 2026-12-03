@@ -27,7 +27,7 @@ smart_punctuation = false
 [slugify]
 paths = "on"
 taxonomies = "on"
-anchors = "on"
+anchors = "safe"
 
 #=========================================================================================
 

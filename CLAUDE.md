@@ -26,14 +26,14 @@ There is no test suite. CI (`.github/workflows/ci.yaml`) runs `zola build`, then
 - Posts default to `lang = "ja"`; the home page (`content/_index.md`) is English.
 - Categories use a `__NN__Label` prefix to control group order on the posts index (`categorized = true` in `content/posts/_index.md`). The canonical mapping is the `category_label` function in `x` — add new categories there to keep numbering consistent.
 - `content/pythia/` is a standalone page rendered with `prose.html`.
-- Shortcodes (callouts such as `note`/`tip`/`warning`, `figure`, `caption`, `mermaid`, `detail`, `quote`, `collection`) are in `templates/shortcodes/`. Usage for authors is documented in `docs/shortcodes.md` and `docs/front-matter.md`; update them when adding or changing a shortcode or `[extra]` flag.
+- Shortcodes (callouts such as `note`/`tip`/`warning`, `figure`, `caption`, `mermaid`, `github`, `code`, `detail`, `quote`, `collection`) are in `templates/shortcodes/`. Usage for authors is documented in `docs/shortcodes.md` and `docs/front-matter.md`; update them when adding or changing a shortcode or `[extra]` flag.
 - Image captions use `{% caption() %}text{% end %}` on the line after the image, **separated by a blank line** — otherwise the output is nested inside the image's `<p>`.
 
 ## Templates
 
 - Site-specific `<head>` additions (OGP tags and the Discord component embed) go in `templates/_head_extend.html`. Scope per-page output with `current_path`, **not** `section`: `post.html` and `tags/list.html` set `section` to the posts section, so a `section.path` guard leaks onto every post and tag page.
 - Tera cannot `import` macros inside an included template, so partials included from `_base.html` must not use macros.
-- Mermaid diagrams are rendered by [pele](https://github.com/obsidianmd/pele), loaded from jsDelivr as `pele@1` (major-pinned, not vendored, so no `LICENSES/` entry). The mount script is duplicated in `post.html`, `prose.html` and `home.html`; keep them in sync. Zoom is forced on with `zoom: { always: true }` because pele's default `auto` only zooms diagrams that shrink to fit. Colors come from `--pele-*` variables mapped to the site tokens in `sass/main.scss`.
+- Mermaid diagrams are rendered by [pele](https://github.com/obsidianmd/pele), loaded from jsDelivr as `pele@1` (major-pinned, not vendored, so no `LICENSES/` entry). Mounting and the click-to-open zoom overlay live in `static/js/mermaid.js`, loaded by `post.html`, `prose.html` and `home.html`. Pan/zoom is off on the page (so the wheel scrolls the article) and on only inside the overlay, with `zoom: { always: true }` because pele's default `auto` only zooms diagrams that shrink to fit. Colors come from `--pele-*` variables mapped to the site tokens in `sass/main.scss`.
 - Color tokens for light/dark mode are CSS variables in `templates/_custom_css.html`; syntax highlighting themes are `highlight_themes/` → `static/hl-{light,dark}.css`.
 
 ## Deployment

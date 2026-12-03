@@ -9,11 +9,12 @@ category_label() {
         infrastructure) echo "__03__Infrastructure" ;;
         firefox)        echo "__04__Firefox" ;;
         tooling)        echo "__05__Tooling" ;;
+        advent-calendar) echo "__06__Advent Calendar" ;;
         *)              return 1 ;;
     esac
 }
 
-usage_categories="minecraft security infrastructure firefox tooling"
+usage_categories="minecraft security infrastructure firefox tooling advent-calendar"
 
 if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]; then
     echo "Usage: $0 <filename> [category]"
