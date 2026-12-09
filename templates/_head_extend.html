@@ -1,4 +1,4 @@
-{%- if current_path is defined and current_path in ["/", "/posts/", "/pythia/"] -%}
+{%- if current_path is defined and current_path in ["/", "/posts/"] -%}
 {%- set nl = "
 " -%}
 {%- if section.path == "/" -%}
@@ -7,9 +7,6 @@
 {%- elif section.path == "/posts/" -%}
 {%- set og_title = "Posts | " ~ config.title -%}
 {%- set og_description = "Latest posts on m1sk9.dev" -%}
-{%- else -%}
-{%- set og_title = section.extra.title ~ " | " ~ config.title -%}
-{%- set og_description = "m1sk9 の Discord サーバーで運用している LLM Bot「Pythia」の使い方" -%}
 {%- endif %}
 <meta property="og:title" content="{{ og_title }}" />
 <meta property="og:description" content="{{ og_description }}" />
@@ -22,8 +19,6 @@
 {% include "discord_embed/home.html" %}
 {%- elif section.path == "/posts/" -%}
 {% include "discord_embed/posts.html" %}
-{%- else -%}
-{% include "discord_embed/pythia.html" %}
 {%- endif -%}
 </script>
 {%- endif -%}
