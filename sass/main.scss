@@ -1563,6 +1563,47 @@ body.post {
       }
     }
 
+    // Shown only where the aside TOC is hidden (same 1024px breakpoint).
+    .toc-inline {
+      display: none;
+      border: none;
+      padding: 0;
+      margin: -1.5em 0 2.5em;
+      font-size: calc(var(--font-size) - 2px);
+
+      summary {
+        cursor: pointer;
+        color: var(--text-pale-color);
+        width: fit-content;
+      }
+
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      ul ul {
+        padding-left: 14px;
+      }
+      li {
+        margin: 0.25em 0;
+      }
+      nav > ul {
+        margin-top: 0.5em;
+      }
+      a {
+        color: var(--text-pale-color);
+        border-bottom: none;
+        &:hover {
+          color: var(--primary-color);
+        }
+      }
+
+      @media (max-width: 1024px) {
+        display: block;
+      }
+    }
+
     #outdate_alert {
       font-style: italic;
       &.hidden {
