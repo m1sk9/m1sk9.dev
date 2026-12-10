@@ -17,6 +17,26 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+
+  @media (min-width: 720px) {
+    --font-size: 17px;
+  }
+  @media (max-width: 959px) {
+    --gutter: 0px;
+  }
+}
+
+html:lang(en) body {
+  --line-height: 1.65;
+}
+
+time,
+.row-date {
+  font-variant-numeric: tabular-nums;
 }
 
 button:focus-visible,
@@ -58,19 +78,29 @@ a:focus-visible {
 
 .prose {
   h1 {
-    font-size: 1.15em;
-    font-weight: bolder;
-    margin: 1.5em 0 0.75em;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 1.5em 0 0.5em;
+    @media (max-width: 719px) {
+      font-size: 22px;
+    }
   }
 
   h2 {
-    font-size: 1.1em;
-    margin: 3em 0 1.5em;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 3em 0 1em;
+    @media (max-width: 719px) {
+      font-size: 18px;
+    }
   }
 
   h3, h4, h5, h6 {
     font-size: 1em;
-    margin: 2.5em 0 1.5em;
+    font-weight: 600;
+    margin: 2.5em 0 1em;
   }
 
   .zola-anchor {
@@ -201,8 +231,8 @@ a:focus-visible {
       font-size: 0.8em;
       font-family: var(--code-font);
       color: var(--text-pale-color);
-      border: 1.5px solid var(--block-code-border-color);
-      border-bottom: none;
+      background-color: var(--code-bg-color);
+      border-bottom: 1px solid var(--rule-color);
       border-radius: var(--block-code-border-radius) var(--block-code-border-radius) 0 0;
 
       a {
@@ -235,10 +265,9 @@ a:focus-visible {
   pre {
     font-size: 0.85em;
     margin: 1.25em 0;
-    padding: 12px 48px 12px 16px;
-    line-height: 1.5;
-    border: 1.5px solid var(--primary-color);
-    border-color: var(--block-code-border-color);
+    padding: 16px 48px 16px 16px;
+    line-height: 1.6;
+    background-color: var(--code-bg-color);
     border-radius: var(--block-code-border-radius);
     overflow: auto;
 
@@ -535,9 +564,16 @@ body.dark .prose {
   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 body.prose-page {
+  #wrapper {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
   main {
-    min-height: 100vh;
-    min-height: 100dvh;
+    flex: 1;
+    width: 100%;
     margin: 0 auto;
     max-width: var(--main-max-width);
     display: flex;
@@ -1092,8 +1128,8 @@ body.dark #theme-toggle {
 
 body.homepage {
   #wrapper {
-    min-height: 100vh;
-    min-height: 100dvh;
+    flex: 1;
+    width: 100%;
     max-width: var(--homepage-max-width);
     margin: 0 auto;
     display: flex;
@@ -1103,8 +1139,6 @@ body.homepage {
 
   main {
     width: 100%;
-    min-height: 75vh;
-    min-height: 75dvh;
     padding: 4em 0;
     @media (max-width: 425px) {
       & {
@@ -1228,8 +1262,13 @@ header {
 .section-title {
   padding: 0 15px;
   h1 {
-    font-size: 1.15em;
-    margin: 1.5em 0 0.75em;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 1.5em 0 0.5em;
+    @media (max-width: 719px) {
+      font-size: 22px;
+    }
   }
   p {
     margin: 0;
@@ -1364,10 +1403,10 @@ footer {
 
 body.blog {
   #wrapper {
+    flex: 1;
+    width: 100%;
     margin: 0 auto;
     max-width: var(--main-max-width);
-    min-height: 100vh;
-    min-height: 100dvh;
     display: flex;
     flex-direction: column;
   }
@@ -1382,6 +1421,8 @@ body.blog {
 
 body.post {
   #wrapper {
+    flex: 1;
+    width: 100%;
     display: flex;
     justify-content: space-between;
   }
@@ -1397,8 +1438,6 @@ body.post {
     width: 100%;
     margin: 0 auto;
     max-width: var(--main-max-width);
-    min-height: 100vh;
-    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -1576,10 +1615,10 @@ body.post {
 
 body.tag-list {
   #wrapper {
+    flex: 1;
+    width: 100%;
     margin: 0 auto;
     max-width: var(--main-max-width);
-    min-height: 100vh;
-    min-height: 100dvh;
     display: flex;
     flex-direction: column;
   }
@@ -1589,8 +1628,13 @@ body.tag-list {
   }
 
   .title {
-    font-size: 1.15em;
-    margin: 1.5em 0 0.75em;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 1.5em 0 0.5em;
+    @media (max-width: 719px) {
+      font-size: 22px;
+    }
   }
 
   .tags {
@@ -1619,10 +1663,10 @@ body.tag-list {
 
 body.tag-single {
   #wrapper {
+    flex: 1;
+    width: 100%;
     margin: 0 auto;
     max-width: var(--main-max-width);
-    min-height: 100vh;
-    min-height: 100dvh;
     display: flex;
     flex-direction: column;
   }
