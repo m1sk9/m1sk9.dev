@@ -24,6 +24,7 @@ zola serve
 
 - [Shortcodes](docs/shortcodes.md)
 - [Front matter](docs/front-matter.md)
+- [Updates log](docs/updates.md)
 
 ## Build
 
