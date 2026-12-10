@@ -3,10 +3,10 @@ function enableThemeToggle() {
   if (!themeToggle) return;
   const hlLink = document.querySelector('link#hl');
   const preferDark = window.matchMedia("(prefers-color-scheme: dark)");
-  function toggleTheme(theme) {
+  const systemTheme = () => preferDark.matches ? "dark" : "light";
+  function applyTheme(theme) {
     if (theme == "dark") document.body.classList.add('dark'); else document.body.classList.remove('dark');
     if (hlLink) hlLink.href = `/hl-${theme}.css`;
-    sessionStorage.setItem("theme", theme);
     toggleGiscusTheme(theme);
   }
   function toggleGiscusTheme(theme) {
@@ -16,14 +16,20 @@ function enableThemeToggle() {
   function initGiscusTheme(evt) {
     if (evt.origin !== 'https://giscus.app') return;
     if (!(typeof evt.data === 'object' && evt.data.giscus)) return;
-    toggleGiscusTheme(sessionStorage.getItem("theme") || (preferDark.matches ? "dark" : "light"));
+    toggleGiscusTheme(localStorage.getItem("theme") || systemTheme());
     window.removeEventListener('message', initGiscusTheme);
   }
   window.addEventListener('message', initGiscusTheme);
-  themeToggle.addEventListener('click', () => toggleTheme(sessionStorage.getItem("theme") == "dark" ? "light" : "dark"));
-  preferDark.addEventListener("change", e => toggleTheme(e.matches ? "dark" : "light"));
-  if (!sessionStorage.getItem("theme") && preferDark.matches) toggleTheme("dark");
-  if (sessionStorage.getItem("theme") == "dark") toggleTheme("dark");
+  themeToggle.addEventListener('click', () => {
+    const next = document.body.classList.contains('dark') ? "light" : "dark";
+    applyTheme(next);
+    // Matching the OS again means "follow the system", so drop the override.
+    if (next == systemTheme()) localStorage.removeItem("theme"); else localStorage.setItem("theme", next);
+  });
+  preferDark.addEventListener("change", () => {
+    if (!localStorage.getItem("theme")) applyTheme(systemTheme());
+  });
+  applyTheme(localStorage.getItem("theme") || systemTheme());
 }
 
 function enablePrerender() {
