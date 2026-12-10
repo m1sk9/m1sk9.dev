@@ -1243,18 +1243,115 @@ body.homepage {
 /* header
   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
-header {
-  font-size: 0.8em;
-  padding: 0 15px;
-  a {
+.site-header {
+  width: 100%;
+  max-width: var(--main-max-width);
+  margin: 0 auto;
+  padding: 28px 15px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 28px;
+  line-height: 1.5;
+
+  a,
+  button {
     -webkit-tap-highlight-color: transparent;
+  }
+
+  .site-name {
+    margin-right: auto;
+    font-weight: 600;
+    color: var(--text-color);
+    text-decoration: none;
+  }
+
+  #site-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+  }
+
+  #site-nav a {
     display: inline-block;
-    margin-top: 1em;
-    padding: 1em 1em 1em 0;
+    padding: 10px 0;
     color: var(--text-pale-color);
     text-decoration: none;
+
+    &[aria-current="page"] {
+      color: var(--text-color);
+    }
     &:hover {
       color: var(--primary-color);
+    }
+  }
+
+  .site-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  #theme-toggle,
+  #nav-toggle {
+    width: 44px;
+    height: 44px;
+    margin-right: -13px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: var(--text-pale-color);
+    cursor: pointer;
+    line-height: 0;
+    &:hover {
+      color: var(--primary-color);
+    }
+  }
+
+  #nav-toggle {
+    display: none;
+  }
+
+  @media (max-width: 719px) {
+    gap: 0 12px;
+
+    #theme-toggle {
+      margin-right: 0;
+    }
+
+    // At this width the button reaches the viewport edge, which would clip its focus outline.
+    #nav-toggle {
+      margin-right: -8px;
+    }
+
+    &.js-nav {
+      #nav-toggle {
+        display: flex;
+      }
+      #nav-toggle[hidden] {
+        display: none;
+      }
+      #site-nav {
+        order: 3;
+        width: 100%;
+      }
+      #site-nav:not(.open) {
+        display: none;
+      }
+      #site-nav ul {
+        flex-direction: column;
+      }
+      #site-nav a {
+        display: block;
+        min-height: 44px;
+        padding: 10px 0;
+      }
     }
   }
 }
@@ -1369,8 +1466,7 @@ footer {
     gap: 4px;
     margin: 11px 0;
 
-    #rss-btn,
-    #theme-toggle {
+    #rss-btn {
       -webkit-tap-highlight-color: transparent;
       border: none;
       background-color: transparent;
@@ -1386,14 +1482,6 @@ footer {
       padding: 4px 0;
       font-size: 0.85em;
       line-height: 18px;
-    }
-    #theme-toggle {
-      padding: 4px;
-      transform: translateX(6px);
-      svg {
-        scale: 0.7;
-      }
-      line-height: 0;
     }
   }
 }
@@ -1686,13 +1774,10 @@ body.tag-single {
   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 body.not-found {
-  height: 100vh;
-  height: 100dvh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
   .wrapper {
+    flex: 1;
+    width: 100%;
+    justify-content: center;
     display: flex;
     flex-direction: column;
     align-items: center;

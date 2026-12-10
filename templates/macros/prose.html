@@ -1,12 +1,3 @@
-{% macro back_link(path) %}
-<header>
-  <nav>
-    <a id="back-link" href="{{ path }}">← {{ config.extra.back_link_text }}</a>
-  </nav>
-</header>
-{% endmacro %}
-
-
 {% macro callout(name) %}
 <blockquote class="callout {{ name }} {% if title %}has-title{% else %}no-title{% endif %}">
   {% set icon = load_data(path="icon/" ~ name ~ ".svg") %}

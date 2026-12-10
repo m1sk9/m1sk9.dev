@@ -243,21 +243,29 @@ function enableReaction() {
   init();
 }
 
-function enableBackLink() {
-  const backLink = document.querySelector('#back-link');
-  if (!backLink) return;
-  backLink.addEventListener('click', (e) => {
-    if (document.referrer && location.href.startsWith(document.referrer) && !location.hash) {
-      e.preventDefault();
-      history.back();
-    }
+function enableNavMenu() {
+  const header = document.querySelector('.site-header');
+  const toggle = document.querySelector('#nav-toggle');
+  const nav = document.querySelector('#site-nav');
+  if (!header || !toggle || !nav) return;
+  toggle.hidden = false;
+  header.classList.add('js-nav');
+  const setOpen = (open) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('open', open);
+  };
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
+    setOpen(false);
+    toggle.focus();
   });
 }
 
 enableThemeToggle();
 enablePrerender();
 enableRssMask();
-enableBackLink();
+enableNavMenu();
 if (document.body.classList.contains('post')) {
   enableOutdateAlert();
   addBackToTopBtn();
