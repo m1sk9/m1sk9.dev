@@ -1359,7 +1359,7 @@ body.homepage {
     font-size: 26px;
     font-weight: 600;
     line-height: 1.4;
-    margin: 1.5em 0 0.5em;
+    margin: 2.5em 0 0.5em;
     @media (max-width: 719px) {
       font-size: 22px;
     }
@@ -1530,42 +1530,34 @@ body.post {
   article {
     padding: 0 15px 2em;
 
+    > h1:first-child {
+      margin-top: 2.5em;
+    }
+
     #post-info {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       flex-wrap: wrap;
-      margin-bottom: 1.5em;
-      font-size: 0.9em;
+      gap: 0 1em;
+      margin-bottom: 2.5em;
+      font-size: calc(var(--font-size) - 2px);
+      color: var(--text-pale-color);
     }
 
     #date {
-      color: var(--text-pale-color);
-      margin-bottom: 1em;
-
-      #publish,
-      #updated {
-        margin-right: 1em;
-      }
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1em;
     }
 
     #tags {
-      margin-bottom: 1em;
-      display: flex;
-      gap: 1em;
-      flex-wrap: wrap;
-
       a {
-        color: var(--primary-color);
+        color: var(--text-pale-color);
         text-decoration: none;
-        line-height: 1.25;
-        span {
-          font-size: 0.95em;
-          margin-right: 2px;
-        }
-
         border-bottom: 1.5px solid transparent;
         &:hover {
           opacity: 1;
+          color: var(--primary-color);
           border-bottom-color: var(--primary-color);
         }
       }
@@ -1715,7 +1707,7 @@ body.tag-list {
     font-size: 26px;
     font-weight: 600;
     line-height: 1.4;
-    margin: 1.5em 0 0.5em;
+    margin: 2.5em 0 0.5em;
     @media (max-width: 719px) {
       font-size: 22px;
     }
@@ -1758,7 +1750,7 @@ body.tag-single {
     font-size: 26px;
     font-weight: 600;
     line-height: 1.4;
-    margin: 1.5em 15px 1em;
+    margin: 2.5em 15px 1em;
     @media (max-width: 719px) {
       font-size: 22px;
     }
