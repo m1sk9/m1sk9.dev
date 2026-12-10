@@ -26,7 +26,7 @@ mermaid = true
 | `title` | ✓ | 記事タイトル |
 | `date` | ✓ | 公開日 |
 | `updated` | — | 更新日．`date` と異なる場合に表示され，古い記事の警告（`outdate_alert`）の判定にも使われる |
-| `description` | — | `<meta name="description">` と `/posts/` の Discord embed の抜粋に使われる（OGP には使われない） |
+| `description` | — | 記事の `og:description` と `/posts/` の Discord embed の抜粋に使われる．省略時の `og:description` はサイトの `description`（`config.toml`） |
 
 ## `[taxonomies]`
 
@@ -61,3 +61,4 @@ mermaid = true
 | `outdate_alert_days` | `91` | 上記の日数 |
 | `math` | — | `true` で KaTeX を読み込む．`$...$`（インライン）/ `$$...$$`（ブロック） |
 | `mermaid` | — | `true` で pele を読み込む．[`mermaid`](shortcodes.md#mermaid) shortcode を使う記事では必須 |
+| `og_image` | — | OGP 画像．指定したときだけ `og:image` を出し，`twitter:card` を `summary_large_image` にする．値は記事と同じフォルダのファイル名（`"cover.png"`），`/` 始まりのサイト内パス，`http` 始まりの URL のいずれか |

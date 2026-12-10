@@ -22,3 +22,21 @@
 {%- endif -%}
 </script>
 {%- endif -%}
+{%- if page is defined and page.title -%}
+<meta property="og:title" content="{{ page.title }}" />
+<meta property="og:description" content="{{ page.description | default(value=config.description) }}" />
+<meta property="og:url" content="{{ page.permalink | safe }}" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="{{ page.date }}" />
+{%- if page.extra.og_image is defined and page.extra.og_image -%}
+{%- set img = page.extra.og_image -%}
+{%- if img is starting_with("http") -%}{%- set og_image_url = img -%}
+{%- elif img is starting_with("/") -%}{%- set og_image_url = get_url(path=img) -%}
+{%- else -%}{%- set og_image_url = page.permalink ~ img -%}
+{%- endif %}
+<meta property="og:image" content="{{ og_image_url | safe }}" />
+<meta name="twitter:card" content="summary_large_image" />
+{%- else %}
+<meta name="twitter:card" content="summary" />
+{%- endif -%}
+{%- endif -%}
