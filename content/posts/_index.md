@@ -11,7 +11,7 @@ generate_feeds = true
 lang = "ja"
 title = "Posts"
 categorized = true
-date_format = "%b %-d, %Y"
+date_format = "%Y-%m-%d"
 
 back_to_top = true # show back-to-top button
 toc = true # show table-of-contents

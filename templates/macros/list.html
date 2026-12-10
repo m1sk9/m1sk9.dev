@@ -1,0 +1,6 @@
+{% macro row(date, title, href) %}
+<li class="row">
+  <time class="row-date" datetime="{{ date }}">{{ date | date(format="%Y-%m-%d") }}</time>
+  <a class="row-title instant" href="{{ href }}">{{ title }}</a>
+</li>
+{% endmacro %}

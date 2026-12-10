@@ -1,4 +1,4 @@
-{% extends "_base.html" %} {% block
+{% import "macros/list.html" as list %} {% extends "_base.html" %} {% block
 page %}blog{% endblock page%} {% block lang %}{% if section.extra.lang %}{{
 section.extra.lang }}{% else %}{{ section.lang }}{% endif %}{% endblock lang %}
 {% block title %}{{ section.title }}{% endblock title %} {% block desc %} {% if
@@ -17,35 +17,17 @@ desc = config.description %} {% endif %}
         category_name = category | split(pat="") | slice(start=7) | join(sep="")
         %} {% endif %}
         <h2 class="category">{{ category_name }}</h2>
-        <div class="post-list categorized">
+        <ul class="rows">
             {% for post in posts %}
-            <a
-                class="post instant {% if post.extra.featured %}featured{% endif %}"
-                href="{{ post.permalink }}"
-            >
-                <span>{{ post.title }}</span>
-                <span class="date"
-                    >{{ post.date | date(format=section.extra.date_format)
-                    }}</span
-                >
-            </a>
+            {{ list::row(date=post.date, title=post.title, href=post.permalink) }}
             {% endfor %}
-        </div>
+        </ul>
         {% endfor %} {% else %}
-        <div class="post-list">
+        <ul class="rows">
             {% for post in section.pages %}
-            <a
-                class="post instant {% if post.extra.featured %}featured{% endif %}"
-                href="{{ post.permalink }}"
-            >
-                <span>{{ post.title }}</span>
-                <span class="date"
-                    >{{ post.date | date(format=section.extra.date_format)
-                    }}</span
-                >
-            </a>
+            {{ list::row(date=post.date, title=post.title, href=post.permalink) }}
             {% endfor %}
-        </div>
+        </ul>
         {% endif %}
     </main>
     {% include "_footer.html" %}

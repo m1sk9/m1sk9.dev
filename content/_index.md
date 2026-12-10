@@ -14,9 +14,9 @@ links = [
 ]
 
 recent = true
-recent_max = 20
-recent_more_text = "read more »"
-date_format = "%b %-d, %Y"
+recent_max = 6
+recent_more_text = "All posts"
+date_format = "%Y-%m-%d"
 +++
 
 I'm a software engineer and university student majoring in computer science, with a particular interest in statically typed languages and the intersection of AI safety and security.
@@ -29,7 +29,3 @@ If you have any inquiries, please contact [me[@]m1sk9.dev](mailto:me@m1sk9.dev).
 - Mastodon: [@m1sk9@mstdn.maud.io](https://mstdn.maud.io/@m1sk9)
 - Email: [me[@]m1sk9.dev](mailto:me@m1sk9.dev)
 - ORCID: [Sho Sakuma (0009-0000-8388-4558)](https://orcid.org/0009-0000-8388-4558)
-
-----
-
-## Recent Posts

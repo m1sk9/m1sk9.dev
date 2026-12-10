@@ -1,3 +1,4 @@
+{% import "macros/list.html" as list %}
 {% extends "_base.html" %}
 
 {% block page %}tag-single{% endblock page %}
@@ -15,17 +16,12 @@
 {% block content %}
 <div id="wrapper">
   <main class="layout-list">
-    <div class="title">
-      <span># {{ term.name }}</span>
-    </div>
-    <div class="post-list">
+    <h1 class="title">{{ term.name }}</h1>
+    <ul class="rows">
       {% for post in term.pages %}
-      <a class="post instant {% if post.extra.featured %}featured{% endif %}" href="{{ post.permalink }}">
-        <span>{{ post.title }}</span>
-        <span class="date">{{ post.date | date(format=section.extra.date_format) }}</span>
-      </a>
+      {{ list::row(date=post.date, title=post.title, href=post.permalink) }}
       {% endfor %}
-    </div>
+    </ul>
   </main>
   {% include "_footer.html" %}
 </div>

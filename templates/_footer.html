@@ -3,16 +3,14 @@
 {% endif %}
 <footer>
   <div class="left">
-    <div class="copyright">
-      {{ config.extra.footer_copyright }}
-      {% if config.extra.footer_credits %}
-      <span>|</span>
-      Built with <a href="https://www.getzola.org" rel="noreferrer" target="_blank">zola</a> and <a href="https://github.com/isunjn/serene" rel="noreferrer" target="_blank">serene</a>
-      {% endif %}
-    </div>
+    <span class="copyright">{{ config.extra.footer_copyright }}</span>
+    {% if config.extra.footer_credits %}
+    <span class="credits">Built with <a href="https://www.getzola.org" rel="noreferrer" target="_blank">Zola</a>, based on <a href="https://github.com/isunjn/serene" rel="noreferrer" target="_blank">Serene</a></span>
+    {% endif %}
   </div>
 
   <div class="right">
+    <a class="instant" href="{{ get_url(path='tags') }}">Tags</a>
     {% if blog_section_path is defined and section.path is starting_with(blog_section_path) %}
     {% if section.generate_feeds %}
       {% set_global rss_path = blog_section_path ~ "/" ~ config.feed_filenames.0 %}
@@ -23,7 +21,7 @@
     <a id="rss-btn" href="{{ get_url(path=rss_path) }}">RSS</a>
     {% endif %}
     {% endif %}
-
+    <a href="https://github.com/m1sk9/m1sk9.dev" rel="noreferrer noopener" target="_blank">Source</a>
   </div>
 </footer>
 
