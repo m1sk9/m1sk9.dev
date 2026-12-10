@@ -1,4 +1,5 @@
 {% import "macros/prose.html" as macros %}
+{% import "macros/list.html" as list %}
 {% extends "_base.html" %}
 
 {% block page %}post{% endblock page %}
@@ -114,6 +115,28 @@
 
         {{ page.content | safe }}
       </article>
+
+      {% if page.taxonomies.categories is defined %}
+      {% set category = page.taxonomies.categories.0 %}
+      {% set blog_path = config.extra.blog_section_path | trim_start_matches(pat="/") %}
+      {% set blog = get_section(path=blog_path ~ "/_index.md") %}
+      {% set siblings = blog.pages | filter(attribute="taxonomies.categories.0", value=category) %}
+      {% set sibling_count = siblings | length %}
+      {% set_global idx = -1 %}
+      {% for p in siblings %}{% if p.permalink == page.permalink %}{% set_global idx = loop.index0 %}{% endif %}{% endfor %}
+      {% if idx >= 0 and sibling_count > 1 %}
+      {% set category_name = category %}
+      {% if category is matching("^__[0-9]{2}__") %}{% set category_name = category | split(pat="") | slice(start=7) | join(sep="") %}{% endif %}
+      <section class="adjacent">
+        <h2>{{ category_name }}</h2>
+        <ul class="rows">
+          {% if idx > 0 %}{% set newer = siblings | nth(n=idx - 1) %}{{ list::row(date=newer.date, title=newer.title, href=newer.permalink) }}{% endif %}
+          {% if idx + 1 < sibling_count %}{% set older = siblings | nth(n=idx + 1) %}{{ list::row(date=older.date, title=older.title, href=older.permalink) }}{% endif %}
+        </ul>
+        <a class="more instant" href="{{ get_url(path=config.extra.blog_section_path) }}">All posts</a>
+      </section>
+      {% endif %}
+      {% endif %}
 
       {% if page.extra.reaction is defined %}{% set show_reaction = page.extra.reaction %}{% else %}{% set show_reaction = config.extra.reaction %}{% endif %}
       {% if show_reaction %}
