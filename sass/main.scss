@@ -612,8 +612,26 @@ body.prose-page {
   }
 
   .collection.card {
-    margin: 3em 0;
+    margin: 0 0 1.75em;
+    margin-inline-start: calc(-1 * var(--gutter));
     position: relative;
+    display: grid;
+    grid-template-columns: var(--gutter) 1fr;
+    grid-template-areas:
+      "subtitle meta"
+      ". content"
+      ". tags";
+    line-height: 1.6;
+
+    @media (max-width: 959px) {
+      margin-inline-start: 0;
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "subtitle"
+        "meta"
+        "content"
+        "tags";
+    }
 
     &.featured::before {
       content: '*';
@@ -632,6 +650,7 @@ body.prose-page {
     }
 
     .meta {
+      grid-area: meta;
       display: flex;
       gap: 0.5em;
       .icon-wrapper {
@@ -645,13 +664,15 @@ body.prose-page {
         width: 16px;
       }
       .title {
-        color: var(--primary-color);
+        color: var(--text-color);
+        font-weight: 600;
       }
       a.title {
         text-decoration: none;
         border-bottom: 1.5px solid transparent;
         &:hover {
           opacity: unset;
+          color: var(--primary-color);
           border-color: var(--primary-color);
         }
       }
@@ -664,30 +685,35 @@ body.prose-page {
     }
 
     .subtitle {
-      font-size: 0.9em;
+      grid-area: subtitle;
+      font-size: calc(var(--font-size) - 2px);
       color: var(--text-pale-color);
-      margin: 0.75em 0;
+      margin: 0;
+      padding-top: 2px;
     }
 
     .content {
+      grid-area: content;
       font-size: 1em;
       p {
-        margin: 0.75em 0;
+        margin: 0.25em 0 0;
       }
     }
 
     .tags {
-      font-size: 0.9em;
+      grid-area: tags;
+      margin-top: 0.25em;
+      font-size: calc(var(--font-size) - 3px);
       display: flex;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 0.75em 1em;
       color: var(--text-pale-color);
 
       div {
         span {
-          font-size: 0.9em;
-          margin-right: 4px;
+          display: none;
+        }
+        &:not(:last-child)::after {
+          content: ",\00a0";
         }
       }
     }
