@@ -53,6 +53,7 @@ recent_more_text = "more »"
 sections = [
   { name = "Posts", path = "/posts", is_external = false },
   { name = "Projects", path = "/projects", is_external = false },
+  { name = "Updates", path = "/updates", is_external = false },
 ]
 blog_section_path = "/posts"
 

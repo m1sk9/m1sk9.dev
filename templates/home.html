@@ -87,6 +87,17 @@ section.lang }}{% endif %}{% endblock lang %} {% block title %}{{ config.title
             <a class="more instant" href="{{ get_url(path=config.extra.blog_section_path) }}">{{ section.extra.recent_more_text }}</a>
         </section>
         {% endif %}
+        {% set updates = load_data(path="content/updates/updates.toml", format="toml") %}
+        <section class="home-list">
+            <h2>Updates</h2>
+            <ul class="rows">
+                {% for item in updates.update | sort(attribute="date") | reverse | slice(end=5) %}
+                {% set link = item.link | default(value="") %}
+                {{ list::row(date=item.date, title=item.title, href=link, external=link is starting_with("http")) }}
+                {% endfor %}
+            </ul>
+            <a class="more instant" href="{{ get_url(path='/updates') }}">All updates</a>
+        </section>
     </main>
     {% if section.extra.footer %} {% include "_footer.html" %} {% endif %}
 </div>

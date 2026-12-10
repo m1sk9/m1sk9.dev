@@ -1,0 +1,17 @@
+# Newest first is not required; entries are sorted by date when rendered.
+# See docs/updates.md for the format.
+
+[[update]]
+date = "2026-08-12"
+title = "新しい Worktree に .env を引き継ぐ Herdr プラグインを作った"
+link = "/posts/introducing-herdr-worktree-hooks-plugin/"
+
+[[update]]
+date = "2026-08-02"
+title = "babyrite: Security Report (2026/08/02)"
+link = "/posts/babyrite-security-report-260802/"
+
+[[update]]
+date = "2026-03-15"
+title = "GPG Key Transition Statement (26/03/15)"
+link = "/posts/gpg-transition-statement-260315/"

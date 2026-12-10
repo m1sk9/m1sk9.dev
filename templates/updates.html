@@ -1,0 +1,32 @@
+{% import "macros/list.html" as list %}
+{% extends "_base.html" %}
+
+{% block page %}updates{% endblock page %}
+{% block lang -%}
+{%- if section.extra.lang %}{{section.extra.lang}}{% else %}{{section.lang}}{% endif -%}
+{%- endblock lang %}
+{% block title %}{{ section.title }}{% endblock title %}
+{% block desc %}
+  {% if section.description %}
+    {% set desc = section.description %}
+  {% else %}
+    {% set desc = config.description %}
+  {% endif %}
+  <meta name="description" content="{{ desc }}">
+{% endblock desc %}
+
+{% block content %}
+<div id="wrapper">
+  {% include "_section_title.html" %}
+  <main>
+    {% set data = load_data(path="content/updates/updates.toml", format="toml") %}
+    <ul class="rows">
+      {% for item in data.update | sort(attribute="date") | reverse %}
+      {% set link = item.link | default(value="") %}
+      {{ list::row(date=item.date, title=item.title, href=link, body=item.body | default(value=""), external=link is starting_with("http")) }}
+      {% endfor %}
+    </ul>
+  </main>
+  {% include "_footer.html" %}
+</div>
+{% endblock content %}
