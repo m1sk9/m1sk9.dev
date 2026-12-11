@@ -240,6 +240,43 @@ function enableReadingProgress() {
   update();
 }
 
+function enableFootnotePopup() {
+  // Touch devices keep the plain jump to the footnote; a tap-to-open popup would swallow that navigation.
+  if (!window.matchMedia('(hover: hover)').matches) return;
+  const popup = document.createElement('div');
+  popup.className = 'footnote-popup';
+  popup.id = 'footnote-popup';
+  popup.setAttribute('role', 'tooltip');
+  popup.hidden = true;
+  document.body.append(popup);
+  let hideTimer;
+  const hide = () => { popup.hidden = true; };
+  const show = (ref) => {
+    const def = document.getElementById(decodeURIComponent(ref.hash.slice(1)));
+    if (!def) return;
+    clearTimeout(hideTimer);
+    const body = def.cloneNode(true);
+    body.querySelectorAll('.footnote-definition-label, .backlink').forEach(el => el.remove());
+    popup.replaceChildren(...body.childNodes);
+    popup.hidden = false;
+    const rect = ref.getBoundingClientRect();
+    const left = Math.min(rect.left, document.documentElement.clientWidth - popup.offsetWidth - 15);
+    popup.style.left = `${Math.max(15, left) + window.scrollX}px`;
+    popup.style.top = `${rect.bottom + 6 + window.scrollY}px`;
+  };
+  const scheduleHide = () => { hideTimer = setTimeout(hide, 150); };
+  document.querySelectorAll('.footnote-reference a').forEach(ref => {
+    ref.setAttribute('aria-describedby', popup.id);
+    ref.addEventListener('mouseenter', () => show(ref));
+    ref.addEventListener('focus', () => show(ref));
+    ref.addEventListener('mouseleave', scheduleHide);
+    ref.addEventListener('blur', hide);
+  });
+  popup.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+  popup.addEventListener('mouseleave', scheduleHide);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+}
+
 function enableImgLightense() {
   window.addEventListener("load", () => Lightense(".prose img:not(.no-lightense)", { background: 'rgba(43, 43, 43, 0.19)' }));
 }
@@ -329,6 +366,7 @@ if (document.body.classList.contains('post')) {
   enableTocTooltip();
   enableTocHighlight();
   enableReadingProgress();
+  enableFootnotePopup();
 }
 if (document.querySelector('.prose')) {
   addCopyBtns();

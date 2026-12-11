@@ -1500,6 +1500,23 @@ body.updates {
   }
 }
 
+.footnote-popup {
+  position: absolute;
+  z-index: 100;
+  max-width: min(28rem, calc(100vw - 30px));
+  padding: 0.75em 1em;
+  font-size: 0.9em;
+  line-height: 1.6;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  border: 1px solid var(--rule-color);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.15);
+
+  p {
+    margin: 0;
+  }
+}
+
 #reading-progress {
   position: fixed;
   top: 0;
