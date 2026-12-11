@@ -2238,5 +2238,11 @@ template {
     height: 90vh;
     overflow: auto;
     cursor: default;
+    display: flex;
+
+    // Auto margins rather than justify-content: center, which would push an oversized diagram past the scrollable left edge.
+    > svg {
+      margin: auto;
+    }
   }
 }
