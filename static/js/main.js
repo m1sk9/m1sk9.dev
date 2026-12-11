@@ -218,6 +218,28 @@ function enableTocHighlight() {
   update();
 }
 
+function enableReadingProgress() {
+  const bar = document.querySelector('#reading-progress');
+  const article = document.querySelector('body.post article');
+  if (!bar || !article) return;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const rect = article.getBoundingClientRect();
+    const total = rect.height - window.innerHeight;
+    const ratio = total > 0 ? -rect.top / total : 1;
+    bar.style.transform = `scaleX(${Math.min(1, Math.max(0, ratio))})`;
+  };
+  const schedule = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  };
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  update();
+}
+
 function enableImgLightense() {
   window.addEventListener("load", () => Lightense(".prose img:not(.no-lightense)", { background: 'rgba(43, 43, 43, 0.19)' }));
 }
@@ -306,6 +328,7 @@ if (document.body.classList.contains('post')) {
   addBackToTopBtn();
   enableTocTooltip();
   enableTocHighlight();
+  enableReadingProgress();
 }
 if (document.querySelector('.prose')) {
   addCopyBtns();

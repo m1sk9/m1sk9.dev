@@ -52,6 +52,7 @@
 {% block content %}
 {% if page.extra.toc is defined %}{% set show_toc = page.extra.toc %}{% else %}{% set show_toc = section.extra.toc %}{% endif %}
 {% if page.extra.lang %}{% set post_lang = page.extra.lang %}{% elif section.extra.lang %}{% set post_lang = section.extra.lang %}{% else %}{% set post_lang = page.lang %}{% endif %}
+<div id="reading-progress" aria-hidden="true"></div>
 <div id="wrapper">
   <div id="blank"></div>
   <aside>
