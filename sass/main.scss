@@ -25,7 +25,7 @@ body {
   @media (min-width: 720px) {
     --font-size: 17px;
   }
-  @media (max-width: 959px) {
+  @media (max-width: 1023px) {
     --gutter: 0px;
   }
 }
@@ -628,7 +628,7 @@ body.prose-page {
       ". tags";
     line-height: 1.6;
 
-    @media (max-width: 959px) {
+    @media (max-width: 1023px) {
       margin-inline-start: 0;
       grid-template-columns: 1fr;
       grid-template-areas:
@@ -1081,7 +1081,7 @@ body.prose-page {
   padding: 4px 0;
   line-height: 1.6;
 
-  @media (max-width: 959px) {
+  @media (max-width: 1023px) {
     grid-template-columns: 1fr;
     margin-inline-start: 0;
     padding: 8px 0;
@@ -1118,7 +1118,7 @@ body.prose-page {
   > :last-child {
     margin-bottom: 0;
   }
-  @media (max-width: 959px) {
+  @media (max-width: 1023px) {
     grid-column: 1;
   }
 }
@@ -1202,7 +1202,7 @@ body.homepage {
       object-fit: cover;
     }
 
-    @media (max-width: 959px) {
+    @media (max-width: 1023px) {
       margin-inline-start: 0;
       grid-template-columns: 1fr auto;
       grid-template-areas:
@@ -1540,7 +1540,6 @@ body.updates {
 
 // `html` ties `html:lang(en) body` on specificity and wins by order, so English posts keep the same rhythm.
 html body.post {
-  --main-max-width: 768px;
   --font-size: 16px;
   --line-height: 1.75;
 }
