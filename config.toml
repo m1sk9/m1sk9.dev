@@ -54,6 +54,7 @@ sections = [
   { name = "Posts", path = "/posts", is_external = false },
   { name = "Projects", path = "/projects", is_external = false },
   { name = "Updates", path = "/updates", is_external = false },
+  { name = "Sugaki", path = "/sugaki", is_external = false },
 ]
 blog_section_path = "/posts"
 repo_url = "https://github.com/m1sk9/m1sk9.dev"
