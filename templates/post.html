@@ -83,6 +83,10 @@
             {% if page.updated and page.updated != page.date -%}
             <span>Updated on <span id="updated">{{ page.updated | date(format=section.extra.date_format) }}</span></span>
             {% endif -%}
+            {#- Zola's reading_time assumes 200 English words a minute; word_count splits Japanese into multi-character runs, so Japanese counts characters instead. -#}
+            {%- if post_lang == "ja" %}{% set minutes = page.content | striptags | replace(from=" ", to="") | replace(from="\n", to="") | length / 500 %}{% set minutes = minutes | round(method="ceil") | int %}{% else %}{% set minutes = page.reading_time %}{% endif %}
+            {%- if minutes < 1 %}{% set minutes = 1 %}{% endif %}
+            <span id="reading-time">{{ minutes }} min read</span>
           </div>
 
           {% if page.taxonomies.tags is defined %}
