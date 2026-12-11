@@ -4,7 +4,6 @@ date = 2026-12-04
 # updated =
 description = "2026を振り返ろう"
 [taxonomies]
-categories = ["__06__Advent Calendar"]
 tags = ["infrastructure-as-code"]
 [extra]
 lang = "ja"

@@ -15,7 +15,7 @@ mise install          # install the pinned Zola
 zola serve            # dev server with live reload
 zola build            # build into build/ (output_dir in config.toml)
 zola check            # build + validate external links
-./x <slug> [category] # scaffold content/posts/<slug>/index.md from _template.md
+./x <slug>            # scaffold content/posts/<slug>/index.md from _template.md
 ```
 
 There is no test suite. CI (`.github/workflows/ci.yaml`) runs `zola build`, then validates the Discord component embed JSON on `/` and `/posts/` (must exist, `.component.type == 17`, ≤ 3000 bytes). Re-run that check locally after touching `templates/_head_extend.html` or `templates/discord_embed/`.
@@ -24,7 +24,7 @@ There is no test suite. CI (`.github/workflows/ci.yaml`) runs `zola build`, then
 
 - Posts are page bundles: `content/posts/<slug>/index.md` with images colocated next to it. Front matter is TOML (`+++`); see `_template.md`.
 - Posts default to `lang = "ja"`; the home page (`content/_index.md`) is English.
-- Categories use a `__NN__Label` prefix to control group order on the posts index (`categorized = true` in `content/posts/_index.md`). The canonical mapping is the `category_label` function in `x` — add new categories there to keep numbering consistent.
+- There are no categories: the posts index is grouped by year and adjacent posts are the previous/next by date. The old `/categories/...` URLs survive only as `aliases` on `content/posts/_index.md`.
 - Shortcodes (callouts such as `note`/`tip`/`warning`, `figure`, `caption`, `mermaid`, `github`, `code`, `detail`, `quote`, `collection`) are in `templates/shortcodes/`. Usage for authors is documented in `docs/shortcodes.md` and `docs/front-matter.md`; update them when adding or changing a shortcode or `[extra]` flag.
 - Image captions use `{% caption() %}text{% end %}` on the line after the image, **separated by a blank line** — otherwise the output is nested inside the image's `<p>`.
 - `/updates/` is a dated log rendered from `content/updates/updates.toml` (format in `docs/updates.md`); add entries there instead of writing a post. `date` must be a quoted string so sorting stays a string comparison.
