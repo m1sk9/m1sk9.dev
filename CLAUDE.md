@@ -29,6 +29,7 @@ There is no test suite. CI (`.github/workflows/ci.yaml`) runs `zola build`, then
 - Image captions use `{% caption() %}text{% end %}` on the line after the image, **separated by a blank line** — otherwise the output is nested inside the image's `<p>`.
 - `/updates/` is a dated log rendered from `content/updates/updates.toml` (format in `docs/updates.md`); add entries there instead of writing a post. `date` must be a quoted string so sorting stays a string comparison.
 - Posts can set `[extra] og_image` (file name in the bundle, `/`-rooted site path, or `http` URL) to emit `og:image`; without it posts get a summary card and no image.
+- Posts sharing the same `[extra] series` value are listed oldest-first above the post body.
 
 ## Templates
 

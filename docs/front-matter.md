@@ -61,4 +61,5 @@ mermaid = true
 | `outdate_alert_days` | `91` | 上記の日数 |
 | `math` | — | `true` で KaTeX を読み込む．`$...$`（インライン）/ `$$...$$`（ブロック） |
 | `mermaid` | — | `true` で pele を読み込む．[`mermaid`](shortcodes.md#mermaid) shortcode を使う記事では必須 |
+| `series` | — | シリーズ名．同じ値を持つ記事を，本文の前に古い順の一覧で表示する |
 | `og_image` | — | OGP 画像．指定したときだけ `og:image` を出し，`twitter:card` を `summary_large_image` にする．値は記事と同じフォルダのファイル名（`"cover.png"`），`/` 始まりのサイト内パス，`http` 始まりの URL のいずれか |

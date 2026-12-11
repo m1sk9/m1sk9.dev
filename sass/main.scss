@@ -1640,6 +1640,31 @@ body.post {
       }
     }
 
+    .series {
+      margin: 0 0 2em;
+      padding: 0.75em 1em;
+      border-left: 2px solid var(--primary-pale-color);
+      font-size: 0.9em;
+
+      .series-title {
+        margin: 0 0 0.25em;
+        color: var(--text-pale-color);
+      }
+
+      ol {
+        margin: 0;
+        padding-left: 1.5em;
+      }
+
+      li {
+        margin: 0;
+      }
+
+      [aria-current] {
+        font-weight: 600;
+      }
+    }
+
     .post-source {
       margin: 3em 0 0;
       font-size: 0.9em;

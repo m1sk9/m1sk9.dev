@@ -107,6 +107,20 @@
         </details>
         {% endif %}
 
+        {% set blog_path = config.extra.blog_section_path | trim_start_matches(pat="/") %}
+        {% set blog = get_section(path=blog_path ~ "/_index.md") %}
+        {% if page.extra.series %}
+        {% set series_pages = blog.pages | filter(attribute="extra.series", value=page.extra.series) | reverse %}
+        <nav class="series" aria-label="{% if post_lang == "ja" %}シリーズ{% else %}Series{% endif %}">
+          <p class="series-title">{% if post_lang == "ja" %}シリーズ{% else %}Series{% endif %}: {{ page.extra.series }}</p>
+          <ol>
+            {% for p in series_pages %}
+            <li>{% if p.permalink == page.permalink %}<span aria-current="page">{{ p.title }}</span>{% else %}<a class="instant" href="{{ p.permalink }}">{{ p.title }}</a>{% endif %}</li>
+            {% endfor %}
+          </ol>
+        </nav>
+        {% endif %}
+
         {% if page.extra.outdate_alert is defined %}{% set show_outdate_alert = page.extra.outdate_alert %}{% else %}{% set show_outdate_alert = section.extra.outdate_alert %}{% endif %}
         {% if page.extra.outdate_alert_days is defined %}{% set outdate_alert_days = page.extra.outdate_alert_days %}{% else %}{% set outdate_alert_days = section.extra.outdate_alert_days %}{% endif %}
 
@@ -127,8 +141,6 @@
 
       {% if page.taxonomies.categories is defined %}
       {% set category = page.taxonomies.categories.0 %}
-      {% set blog_path = config.extra.blog_section_path | trim_start_matches(pat="/") %}
-      {% set blog = get_section(path=blog_path ~ "/_index.md") %}
       {% set siblings = blog.pages | filter(attribute="taxonomies.categories.0", value=category) %}
       {% set sibling_count = siblings | length %}
       {% set_global idx = -1 %}
