@@ -1503,6 +1503,13 @@ body.updates {
 /* post page
   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
+// `html` ties `html:lang(en) body` on specificity and wins by order, so English posts keep the same rhythm.
+html body.post {
+  --main-max-width: 768px;
+  --font-size: 16px;
+  --line-height: 1.75;
+}
+
 body.post {
   #wrapper {
     flex: 1;
@@ -1530,34 +1537,73 @@ body.post {
   article {
     padding: 0 15px 2em;
 
-    > h1:first-child {
-      margin-top: 2.5em;
+    h1 {
+      font-size: 1.15em;
+      font-weight: bolder;
+      line-height: inherit;
+      margin: 1.5em 0 0.75em;
+    }
+
+    h2 {
+      font-size: 1.1em;
+      font-weight: bold;
+      line-height: inherit;
+      margin: 3em 0 1.5em;
+    }
+
+    h3, h4, h5, h6 {
+      margin: 2.5em 0 1.5em;
+    }
+
+    .code-ref .code-ref-header {
+      background-color: transparent;
+      border: 1.5px solid var(--block-code-border-color);
+      border-bottom: none;
+    }
+
+    pre {
+      padding: 12px 48px 12px 16px;
+      line-height: 1.5;
+      background-color: transparent;
+      border: 1.5px solid var(--block-code-border-color);
     }
 
     #post-info {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 0 1em;
-      margin-bottom: 2.5em;
-      font-size: calc(var(--font-size) - 2px);
-      color: var(--text-pale-color);
+      margin-bottom: 1.5em;
+      font-size: 0.9em;
     }
 
     #date {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0 1em;
+      color: var(--text-pale-color);
+      margin-bottom: 1em;
+
+      #publish,
+      #updated {
+        margin-right: 1em;
+      }
     }
 
     #tags {
+      margin-bottom: 1em;
+      display: flex;
+      gap: 1em;
+      flex-wrap: wrap;
+
       a {
-        color: var(--text-pale-color);
+        color: var(--primary-color);
         text-decoration: none;
+        line-height: 1.25;
+        span {
+          font-size: 0.95em;
+          margin-right: 2px;
+        }
+
         border-bottom: 1.5px solid transparent;
         &:hover {
           opacity: 1;
-          color: var(--primary-color);
           border-bottom-color: var(--primary-color);
         }
       }
