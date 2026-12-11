@@ -69,4 +69,18 @@ Bases で一覧にするために，プロパティを持たせたノート（Su
 
 構造は後からハブで作ります．ハブを作ることにも数値の基準は置いていません．
 
-[^1]: Subscriptions など
+## インストール
+
+AI エージェントに Sugaki のルールでノートを書かせるためのファイルを置いています．
+
+- [AGENTS.md](/sugaki/AGENTS.md): Vault のルートに置くルール．
+- [SKILL.md](/sugaki/skills/sugaki/SKILL.md): Claude Code の `sugaki` スキル．
+
+Vault のルートで次のコマンドを実行すると，両方を取得できます．
+
+```sh
+curl -fsSL -o AGENTS.md https://m1sk9.dev/sugaki/AGENTS.md
+curl -fsSL --create-dirs -o .claude/skills/sugaki/SKILL.md https://m1sk9.dev/sugaki/skills/sugaki/SKILL.md
+```
+
+スキルをすべての Vault で使う場合は，`~/.claude/skills/sugaki/SKILL.md` に置きます．
