@@ -56,6 +56,7 @@ sections = [
   { name = "Updates", path = "/updates", is_external = false },
 ]
 blog_section_path = "/posts"
+repo_url = "https://github.com/m1sk9/m1sk9.dev"
 
 force_theme = false
 blog_categorized = false

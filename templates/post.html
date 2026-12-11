@@ -119,6 +119,10 @@
         {% endif %}
 
         {{ page.content | safe }}
+
+        <p class="post-source">
+          <a href="{{ config.extra.repo_url | safe }}/blob/main/content/{{ page.relative_path | safe }}" rel="noreferrer noopener">{% if post_lang == "ja" %}この記事のソースを GitHub で見る{% else %}View this post's source on GitHub{% endif %}</a>
+        </p>
       </article>
 
       {% if page.taxonomies.categories is defined %}

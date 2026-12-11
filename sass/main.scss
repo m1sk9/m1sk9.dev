@@ -1623,6 +1623,18 @@ body.post {
       }
     }
 
+    .post-source {
+      margin: 3em 0 0;
+      font-size: 0.9em;
+
+      a {
+        color: var(--text-pale-color);
+        &:hover {
+          color: var(--primary-color);
+        }
+      }
+    }
+
     // Shown only where the aside TOC is hidden (same 1024px breakpoint).
     .toc-inline {
       display: none;
