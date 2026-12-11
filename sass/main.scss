@@ -103,20 +103,25 @@ a:focus-visible {
     margin: 2.5em 0 1em;
   }
 
+  // Opacity rather than visibility: a visibility-hidden link cannot take keyboard focus.
   .zola-anchor {
-    visibility: hidden;
+    opacity: 0;
     margin-left: 0.75em;
     border: none;
 
     &::after {
       content: '#';
     }
+
+    &:focus-visible {
+      opacity: 1;
+    }
   }
 
   h1, h2, h3, h4, h5, h6 {
     width: fit-content;
     &:hover a.zola-anchor {
-      visibility: visible !important;
+      opacity: 1;
     }
   }
 
