@@ -1,0 +1,5 @@
+# Without a charset, browsers decode these Markdown files as Latin-1.
+/sugaki/AGENTS.md
+  Content-Type: text/markdown; charset=utf-8
+/sugaki/skills/sugaki/SKILL.md
+  Content-Type: text/markdown; charset=utf-8
