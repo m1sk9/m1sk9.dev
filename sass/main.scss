@@ -153,6 +153,18 @@ a:focus-visible {
     border-radius: var(--img-border-radius);
   }
 
+  iframe {
+    max-width: 100%;
+  }
+
+  // YouTube's embed code hardcodes width/height attributes, so shrinking the width alone would letterbox the video.
+  iframe[src*="youtube.com/embed/"],
+  iframe[src*="youtube-nocookie.com/embed/"] {
+    width: 560px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
   figure {
     margin: 0 auto;
   }
