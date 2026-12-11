@@ -189,6 +189,35 @@ function addFootnoteBacklink() {
   });
 }
 
+function enableTocHighlight() {
+  const links = [...document.querySelectorAll('aside nav a, .toc-inline a')];
+  const headings = [...new Set(links.map(a => decodeURIComponent(a.hash.slice(1))))]
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
+  if (headings.length == 0) return;
+  let current = null;
+  const update = () => {
+    let next = null;
+    for (const h of headings) {
+      if (h.getBoundingClientRect().top > 120) break;
+      next = h;
+    }
+    if (next === current) return;
+    current = next;
+    links.forEach(a => {
+      if (next && decodeURIComponent(a.hash.slice(1)) == next.id) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  let queued = false;
+  window.addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; update(); });
+  }, { passive: true });
+  update();
+}
+
 function enableImgLightense() {
   window.addEventListener("load", () => Lightense(".prose img:not(.no-lightense)", { background: 'rgba(43, 43, 43, 0.19)' }));
 }
@@ -276,6 +305,7 @@ if (document.body.classList.contains('post')) {
   enableOutdateAlert();
   addBackToTopBtn();
   enableTocTooltip();
+  enableTocHighlight();
 }
 if (document.querySelector('.prose')) {
   addCopyBtns();

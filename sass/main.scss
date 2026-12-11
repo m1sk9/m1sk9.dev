@@ -1748,6 +1748,10 @@ body.post {
         border-left: 1px solid var(--text-decoration-color);
       }
 
+      &[aria-current] {
+        color: var(--text-color);
+      }
+
       &:hover {
         color: var(--primary-color);
       }
