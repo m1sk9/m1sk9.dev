@@ -53,7 +53,7 @@ Sugaki は，形だけを決めるノートのルール．書く頻度，見直�
 - frontmatter を書かない．Category，tags，created，updated などのプロパティも置かない．作成日時・更新日時はファイルの `file.ctime` / `file.mtime` で見る．
 - 日時をタイトルにもプロパティにも書かない．
 - `関連:` `出典:` `タグ:` のようなラベル行を書かない．
-- フォルダを作らない．ノートは Vault の既定の場所に置く（`.obsidian/app.json` の `newFileLocation` を見る）．
+- 領域フォルダ（分野で分けるフォルダ）は使わない．種類や役割で分けるフォルダ（日次ノート，記録，対象など）が Vault にあれば，その構成に合わせて置く．なければ Vault の既定の場所に置く（`.obsidian/app.json` の `newFileLocation` を見る）．新しいフォルダは作らない．
 
 ### 4. 日付を日次ノートに持たせる（記録のみ）
 
