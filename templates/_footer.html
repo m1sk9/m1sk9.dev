@@ -3,16 +3,14 @@
 {% endif %}
 <footer>
   <div class="left">
-    <div class="copyright">
-      {{ config.extra.footer_copyright }}
-      {% if config.extra.footer_credits %}
-      <span>|</span>
-      Built with <a href="https://www.getzola.org" rel="noreferrer" target="_blank">zola</a> and <a href="https://github.com/isunjn/serene" rel="noreferrer" target="_blank">serene</a>
-      {% endif %}
-    </div>
+    <span class="copyright">{{ config.extra.footer_copyright }}</span>
+    {% if config.extra.footer_credits %}
+    <span class="credits">Built with <a href="https://www.getzola.org" rel="noreferrer" target="_blank">Zola</a>, based on <a href="https://github.com/isunjn/serene" rel="noreferrer" target="_blank">Serene</a></span>
+    {% endif %}
   </div>
 
   <div class="right">
+    <a class="instant" href="{{ get_url(path='tags') }}">Tags</a>
     {% if blog_section_path is defined and section.path is starting_with(blog_section_path) %}
     {% if section.generate_feeds %}
       {% set_global rss_path = blog_section_path ~ "/" ~ config.feed_filenames.0 %}
@@ -23,15 +21,7 @@
     <a id="rss-btn" href="{{ get_url(path=rss_path) }}">RSS</a>
     {% endif %}
     {% endif %}
-
-    {% if not config.extra.force_theme %}
-    {% set moon_icon = load_data(path="icon/moon.svg") %}
-    {% set sun_icon = load_data(path="icon/sun.svg") %}
-    <button id="theme-toggle" aria-label="theme switch">
-      <span class="moon-icon">{{ moon_icon | safe }}</span>
-      <span class="sun-icon">{{ sun_icon | safe }}</span>
-    </button>
-    {% endif %}
+    <a href="{{ config.extra.repo_url }}" rel="noreferrer noopener" target="_blank">Source</a>
   </div>
 </footer>
 

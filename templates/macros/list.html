@@ -1,0 +1,13 @@
+{% macro row(date, title, href="", body="", external=false) %}
+<li class="row">
+  <time class="row-date" datetime="{{ date }}">{{ date | date(format="%Y-%m-%d") }}</time>
+  {% if href %}
+  <a class="row-title{% if not external %} instant{% endif %}" href="{{ href }}"{% if external %} rel="noreferrer noopener"{% endif %}>{{ title }}</a>
+  {% else %}
+  <span class="row-title">{{ title }}</span>
+  {% endif %}
+  {% if body %}
+  <div class="row-body prose">{{ body | markdown | safe }}</div>
+  {% endif %}
+</li>
+{% endmacro %}

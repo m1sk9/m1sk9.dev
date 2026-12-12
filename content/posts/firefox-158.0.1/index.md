@@ -4,7 +4,6 @@ date = 2026-10-21
 # updated =
 description = "Release 158.0.1 · ESR 153.5.1esr · Beta 159.0b4 · Developer Edition 159.0b4 · Nightly 160.0a1"
 [taxonomies]
-categories = ["__04__Firefox"]
 tags = ["firefox", "web", "release-note"]
 [extra]
 lang = "ja"

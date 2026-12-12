@@ -4,7 +4,6 @@ date = 2025-11-08
 # updated =
 description = "GnuPG のセットアップについての備忘録"
 [taxonomies]
-categories = ["__02__Security"]
 tags = ["gnupg", "yubikey"]
 [extra]
 lang = "ja"

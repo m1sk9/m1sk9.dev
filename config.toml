@@ -8,7 +8,7 @@ minify_html = false
 build_search_index = false
 generate_feeds = false
 feed_filenames = ["feed.xml"]
-taxonomies = [{ name = "tags" }, { name = "categories" }]
+taxonomies = [{ name = "tags" }]
 
 [markdown]
 highlight_code = true
@@ -51,15 +51,15 @@ recent_max = 5
 recent_more_text = "more »"
 
 sections = [
-  { name = "Blog", path = "/posts", is_external = false },
-  { name = "Tags", path = "/tags", is_external = false },
+  { name = "Posts", path = "/posts", is_external = false },
   { name = "Projects", path = "/projects", is_external = false },
-  { name = "Repo", path = "https://github.com/m1sk9/m1sk9.dev", is_external = true },
+  { name = "Updates", path = "/updates", is_external = false },
+  { name = "Sugaki", path = "/sugaki", is_external = false },
 ]
 blog_section_path = "/posts"
+repo_url = "https://github.com/m1sk9/m1sk9.dev"
 
 force_theme = false
-blog_categorized = false
 blur_effect = false
 back_to_top = true
 toc = true
@@ -87,6 +87,4 @@ footer_credits = true
 
 not_found_title = "404"
 not_found_error_text = "Not Found"
-not_found_recover_text = "« back to home »"
-
-back_link_text = "Back"
+not_found_recover_text = "Back to home"

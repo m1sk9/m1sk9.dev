@@ -1,4 +1,5 @@
 {% import "macros/prose.html" as macros %}
+{% import "macros/list.html" as list %}
 {% extends "_base.html" %}
 
 {% block page %}post{% endblock page %}
@@ -49,41 +50,15 @@
 {% endblock head %}
 
 {% block content %}
+{% if page.extra.toc is defined %}{% set show_toc = page.extra.toc %}{% else %}{% set show_toc = section.extra.toc %}{% endif %}
+{% if page.extra.lang %}{% set post_lang = page.extra.lang %}{% elif section.extra.lang %}{% set post_lang = section.extra.lang %}{% else %}{% set post_lang = page.lang %}{% endif %}
+<div id="reading-progress" aria-hidden="true"></div>
 <div id="wrapper">
   <div id="blank"></div>
   <aside>
-    {% if page.extra.toc is defined %}{% set show_toc = page.extra.toc %}{% else %}{% set show_toc = section.extra.toc %}{% endif %}
     {% if show_toc and page.toc %}
     <nav>
-      <ul>
-        {% for h2 in page.toc %}
-        <li>
-          <a class="h2" href="#{{ h2.id | safe }}">{{ h2.title }}</a>
-          {% if h2.children %}
-          <ul>
-            {% for h3 in h2.children %}
-            {% if h3.level <= 4 %}
-            <li>
-              <a class="h{{ h3.level }}" href="#{{ h3.id | safe }}">{{ h3.title }}</a>
-              {% if h3.children %}
-              <ul>
-                {% for h4 in h3.children %}
-                {% if h4.level <= 4 %}
-                <li>
-                  <a class="h{{ h4.level }}" href="#{{ h4.id | safe }}">{{ h4.title }}</a>
-                </li>
-                {% endif %}
-                {% endfor %}
-              </ul>
-              {% endif %}
-            </li>
-            {% endif %}
-            {% endfor %}
-          </ul>
-          {% endif %}
-        </li>
-        {% endfor %}
-      </ul>
+      {{ macros::toc(toc=page.toc) }}
     </nav>
     {% endif %}
     {% if section.extra.back_to_top %}
@@ -94,8 +69,6 @@
     {% endif %}
   </aside>
   <main>
-    {{ macros::back_link(path = get_url(path=section.path)) }}
-
     <div>
       {% if page.extra.copy is defined %}{% set allow_copy = page.extra.copy %}{% else %}{% set allow_copy = section.extra.copy %}{% endif %}
       {% if allow_copy %}
@@ -111,6 +84,10 @@
             {% if page.updated and page.updated != page.date -%}
             <span>Updated on <span id="updated">{{ page.updated | date(format=section.extra.date_format) }}</span></span>
             {% endif -%}
+            {#- Zola's reading_time assumes 200 English words a minute; word_count splits Japanese into multi-character runs, so Japanese counts characters instead. -#}
+            {%- if post_lang == "ja" %}{% set minutes = page.content | striptags | replace(from=" ", to="") | replace(from="\n", to="") | length / 500 %}{% set minutes = minutes | round(method="ceil") | int %}{% else %}{% set minutes = page.reading_time %}{% endif %}
+            {%- if minutes < 1 %}{% set minutes = 1 %}{% endif %}
+            <span id="reading-time">{{ minutes }} min read</span>
           </div>
 
           {% if page.taxonomies.tags is defined %}
@@ -122,6 +99,27 @@
           </div>
           {% endif %}
         </div>
+
+        {% if show_toc and page.toc %}
+        <details class="toc-inline">
+          <summary>{% if post_lang == "ja" %}目次{% else %}Contents{% endif %}</summary>
+          <nav>{{ macros::toc(toc=page.toc) }}</nav>
+        </details>
+        {% endif %}
+
+        {% set blog_path = config.extra.blog_section_path | trim_start_matches(pat="/") %}
+        {% set blog = get_section(path=blog_path ~ "/_index.md") %}
+        {% if page.extra.series %}
+        {% set series_pages = blog.pages | filter(attribute="extra.series", value=page.extra.series) | reverse %}
+        <nav class="series" aria-label="{% if post_lang == "ja" %}シリーズ{% else %}Series{% endif %}">
+          <p class="series-title">{% if post_lang == "ja" %}シリーズ{% else %}Series{% endif %}: {{ page.extra.series }}</p>
+          <ol>
+            {% for p in series_pages %}
+            <li>{% if p.permalink == page.permalink %}<span aria-current="page">{{ p.title }}</span>{% else %}<a class="instant" href="{{ p.permalink }}">{{ p.title }}</a>{% endif %}</li>
+            {% endfor %}
+          </ol>
+        </nav>
+        {% endif %}
 
         {% if page.extra.outdate_alert is defined %}{% set show_outdate_alert = page.extra.outdate_alert %}{% else %}{% set show_outdate_alert = section.extra.outdate_alert %}{% endif %}
         {% if page.extra.outdate_alert_days is defined %}{% set outdate_alert_days = page.extra.outdate_alert_days %}{% else %}{% set outdate_alert_days = section.extra.outdate_alert_days %}{% endif %}
@@ -135,7 +133,23 @@
         {% endif %}
 
         {{ page.content | safe }}
+
+        <p class="post-source">
+          <a href="{{ config.extra.repo_url | safe }}/blob/main/content/{{ page.relative_path | safe }}" rel="noreferrer noopener">{% if post_lang == "ja" %}この記事のソースを GitHub で見る{% else %}View this post's source on GitHub{% endif %}</a>
+        </p>
       </article>
+
+      {% if page.lower or page.higher %}
+      <section class="adjacent">
+        <h2>Posts</h2>
+        <ul class="rows">
+          {#- With sort_by = "date", Zola's `lower` is the newer post. -#}
+          {% if page.lower %}{{ list::row(date=page.lower.date, title=page.lower.title, href=page.lower.permalink) }}{% endif %}
+          {% if page.higher %}{{ list::row(date=page.higher.date, title=page.higher.title, href=page.higher.permalink) }}{% endif %}
+        </ul>
+        <a class="more instant" href="{{ get_url(path=config.extra.blog_section_path) }}">All posts</a>
+      </section>
+      {% endif %}
 
       {% if page.extra.reaction is defined %}{% set show_reaction = page.extra.reaction %}{% else %}{% set show_reaction = config.extra.reaction %}{% endif %}
       {% if show_reaction %}

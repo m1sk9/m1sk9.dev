@@ -1,12 +1,3 @@
-{% macro back_link(path) %}
-<header>
-  <nav>
-    <a id="back-link" href="{{ path }}">← {{ config.extra.back_link_text }}</a>
-  </nav>
-</header>
-{% endmacro %}
-
-
 {% macro callout(name) %}
 <blockquote class="callout {{ name }} {% if title %}has-title{% else %}no-title{% endif %}">
   {% set icon = load_data(path="icon/" ~ name ~ ".svg") %}
@@ -29,4 +20,37 @@
   </div>
   {% endif %}
 </blockquote>
+{% endmacro %}
+
+
+{% macro toc(toc) %}
+  <ul>
+    {% for h2 in toc %}
+    <li>
+      <a class="h2" href="#{{ h2.id | safe }}">{{ h2.title }}</a>
+      {% if h2.children %}
+      <ul>
+        {% for h3 in h2.children %}
+        {% if h3.level <= 4 %}
+        <li>
+          <a class="h{{ h3.level }}" href="#{{ h3.id | safe }}">{{ h3.title }}</a>
+          {% if h3.children %}
+          <ul>
+            {% for h4 in h3.children %}
+            {% if h4.level <= 4 %}
+            <li>
+              <a class="h{{ h4.level }}" href="#{{ h4.id | safe }}">{{ h4.title }}</a>
+            </li>
+            {% endif %}
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </li>
+        {% endif %}
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
 {% endmacro %}

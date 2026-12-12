@@ -1,4 +1,3 @@
-{% import "macros/prose.html" as macros %}
 {% extends "_base.html" %}
 
 {% block page %}tag-list{% endblock page%}
@@ -15,14 +14,13 @@
 
 {% block content %}
 <div id="wrapper">
-  {{ macros::back_link(path = get_url(path="/")) }}
   <main>
     <h1 class="title">Tags</h1>
-    <div class="tags">
-      {% for tag in terms -%}
-      <a class="instant" href="{{ tag.permalink }}"># {{ tag.name | lower }}</a>
-      {% endfor %}
-    </div>
+    <p class="tags">
+      {%- for tag in terms -%}
+      <a class="instant" href="{{ tag.permalink }}">{{ tag.name | lower }}</a>{% if not loop.last %}, {% endif %}
+      {%- endfor -%}
+    </p>
   </main>
   {% include "_footer.html" %}
 </div>

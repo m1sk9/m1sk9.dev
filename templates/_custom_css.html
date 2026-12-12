@@ -2,14 +2,16 @@
 
   /* light mode colors */
   body {
-    --primary-color: #5871a2;
-    --primary-pale-color: #5871a233;
-    --primary-decoration-color: #5871a210;
-    --bg-color: #ffffff;
-    --text-color: #2f3030;
-    --text-pale-color: #767676;
-    --text-decoration-color: #a9a9a9;
-    --highlight-mark-color: #5f75b020;
+    --primary-color: #45609a;
+    --primary-pale-color: #45609a33;
+    --primary-decoration-color: #45609a10;
+    --bg-color: #f8f9fb;
+    --text-color: #23272e;
+    --text-pale-color: #636b78;
+    --text-decoration-color: #a3aab5;
+    --highlight-mark-color: #45609a20;
+    --rule-color: #e1e5eb;
+    --code-bg-color: #eef1f6;
 
     --callout-note-color: #5871a2;
     --callout-tip-color: #268556;
@@ -20,14 +22,16 @@
 
   /* dark mode colors */
   body.dark {
-    --primary-color: #8aa6e0;
-    --primary-pale-color: #8aa6e066;
-    --primary-decoration-color: #8aa6e012;
-    --bg-color: #1c1c1c;
-    --text-color: #e4e4e4;
-    --text-pale-color: #a8a8a8;
-    --text-decoration-color: #7a7a7a;
-    --highlight-mark-color: #8296cb3b;
+    --primary-color: #93abe0;
+    --primary-pale-color: #93abe066;
+    --primary-decoration-color: #93abe012;
+    --bg-color: #100F0F;
+    --text-color: #dfe2e7;
+    --text-pale-color: #9aa2af;
+    --text-decoration-color: #6b7380;
+    --highlight-mark-color: #93abe03b;
+    --rule-color: #2d323b;
+    --code-bg-color: #22262e;
 
     --callout-note-color: #6f8fd1;
     --callout-tip-color: #47976f;
@@ -38,13 +42,17 @@
 
   /* typography */
   body {
-    --main-font: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --code-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
-    --homepage-max-width: 768px;
-    --main-max-width: 768px;
-    --avatar-size: 60px;
+    /* No system-ui: on Windows it resolves Japanese to Yu Gothic UI / Meiryo UI. */
+    --main-font: "IBM Plex Sans", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", Meiryo, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --code-font: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+    --measure: 46.125rem;
+    --gutter: 7.5rem;
+    /* 30px = the 15px side padding that existing children keep. */
+    --homepage-max-width: calc(var(--measure) + 30px);
+    --main-max-width: calc(var(--measure) + 30px);
+    --avatar-size: 72px;
     --font-size: 16px;
-    --line-height: 1.75;
+    --line-height: 1.85;
     --img-border-radius: 0px;
     --detail-border-radius: 0px;
     --dark-mode-img-brightness: 1;

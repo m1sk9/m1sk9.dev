@@ -6,11 +6,20 @@ template = "blog.html"
 page_template = "post.html"
 insert_anchor_links = "right"
 generate_feeds = true
+# Categories were retired; their old taxonomy pages redirect here.
+aliases = [
+  "/categories/",
+  "/categories/01-minecraft/",
+  "/categories/02-security/",
+  "/categories/03-infrastructure/",
+  "/categories/04-firefox/",
+  "/categories/05-tooling/",
+  "/categories/06-advent-calendar/",
+]
 
 [extra]
 lang = "ja"
 title = "Posts"
-categorized = true
 date_format = "%b %-d, %Y"
 
 back_to_top = true # show back-to-top button

@@ -5,7 +5,6 @@ date = 2025-12-10
 description = "もはやマルウェア配布プラットフォーム"
 aliases = ["/posts/contain-nodejs-in-devcontainer/"]
 [taxonomies]
-categories = ["__06__Advent Calendar"]
 tags = ["docker", "devcontainer", "nodejs"]
 [extra]
 lang = "ja"

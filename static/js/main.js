@@ -3,10 +3,10 @@ function enableThemeToggle() {
   if (!themeToggle) return;
   const hlLink = document.querySelector('link#hl');
   const preferDark = window.matchMedia("(prefers-color-scheme: dark)");
-  function toggleTheme(theme) {
+  const systemTheme = () => preferDark.matches ? "dark" : "light";
+  function applyTheme(theme) {
     if (theme == "dark") document.body.classList.add('dark'); else document.body.classList.remove('dark');
     if (hlLink) hlLink.href = `/hl-${theme}.css`;
-    sessionStorage.setItem("theme", theme);
     toggleGiscusTheme(theme);
   }
   function toggleGiscusTheme(theme) {
@@ -16,14 +16,20 @@ function enableThemeToggle() {
   function initGiscusTheme(evt) {
     if (evt.origin !== 'https://giscus.app') return;
     if (!(typeof evt.data === 'object' && evt.data.giscus)) return;
-    toggleGiscusTheme(sessionStorage.getItem("theme") || (preferDark.matches ? "dark" : "light"));
+    toggleGiscusTheme(localStorage.getItem("theme") || systemTheme());
     window.removeEventListener('message', initGiscusTheme);
   }
   window.addEventListener('message', initGiscusTheme);
-  themeToggle.addEventListener('click', () => toggleTheme(sessionStorage.getItem("theme") == "dark" ? "light" : "dark"));
-  preferDark.addEventListener("change", e => toggleTheme(e.matches ? "dark" : "light"));
-  if (!sessionStorage.getItem("theme") && preferDark.matches) toggleTheme("dark");
-  if (sessionStorage.getItem("theme") == "dark") toggleTheme("dark");
+  themeToggle.addEventListener('click', () => {
+    const next = document.body.classList.contains('dark') ? "light" : "dark";
+    applyTheme(next);
+    // Matching the OS again means "follow the system", so drop the override.
+    if (next == systemTheme()) localStorage.removeItem("theme"); else localStorage.setItem("theme", next);
+  });
+  preferDark.addEventListener("change", () => {
+    if (!localStorage.getItem("theme")) applyTheme(systemTheme());
+  });
+  applyTheme(localStorage.getItem("theme") || systemTheme());
 }
 
 function enablePrerender() {
@@ -183,6 +189,94 @@ function addFootnoteBacklink() {
   });
 }
 
+function enableTocHighlight() {
+  const links = [...document.querySelectorAll('aside nav a, .toc-inline a')];
+  const headings = [...new Set(links.map(a => decodeURIComponent(a.hash.slice(1))))]
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
+  if (headings.length == 0) return;
+  let current = null;
+  const update = () => {
+    let next = null;
+    for (const h of headings) {
+      if (h.getBoundingClientRect().top > 120) break;
+      next = h;
+    }
+    if (next === current) return;
+    current = next;
+    links.forEach(a => {
+      if (next && decodeURIComponent(a.hash.slice(1)) == next.id) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  let queued = false;
+  window.addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; update(); });
+  }, { passive: true });
+  update();
+}
+
+function enableReadingProgress() {
+  const bar = document.querySelector('#reading-progress');
+  const article = document.querySelector('body.post article');
+  if (!bar || !article) return;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const rect = article.getBoundingClientRect();
+    const total = rect.height - window.innerHeight;
+    const ratio = total > 0 ? -rect.top / total : 1;
+    bar.style.transform = `scaleX(${Math.min(1, Math.max(0, ratio))})`;
+  };
+  const schedule = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  };
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  update();
+}
+
+function enableFootnotePopup() {
+  // Touch devices keep the plain jump to the footnote; a tap-to-open popup would swallow that navigation.
+  if (!window.matchMedia('(hover: hover)').matches) return;
+  const popup = document.createElement('div');
+  popup.className = 'footnote-popup';
+  popup.id = 'footnote-popup';
+  popup.setAttribute('role', 'tooltip');
+  popup.hidden = true;
+  document.body.append(popup);
+  let hideTimer;
+  const hide = () => { popup.hidden = true; };
+  const show = (ref) => {
+    const def = document.getElementById(decodeURIComponent(ref.hash.slice(1)));
+    if (!def) return;
+    clearTimeout(hideTimer);
+    const body = def.cloneNode(true);
+    body.querySelectorAll('.footnote-definition-label, .backlink').forEach(el => el.remove());
+    popup.replaceChildren(...body.childNodes);
+    popup.hidden = false;
+    const rect = ref.getBoundingClientRect();
+    const left = Math.min(rect.left, document.documentElement.clientWidth - popup.offsetWidth - 15);
+    popup.style.left = `${Math.max(15, left) + window.scrollX}px`;
+    popup.style.top = `${rect.bottom + 6 + window.scrollY}px`;
+  };
+  const scheduleHide = () => { hideTimer = setTimeout(hide, 150); };
+  document.querySelectorAll('.footnote-reference a').forEach(ref => {
+    ref.setAttribute('aria-describedby', popup.id);
+    ref.addEventListener('mouseenter', () => show(ref));
+    ref.addEventListener('focus', () => show(ref));
+    ref.addEventListener('mouseleave', scheduleHide);
+    ref.addEventListener('blur', hide);
+  });
+  popup.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+  popup.addEventListener('mouseleave', scheduleHide);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+}
+
 function enableImgLightense() {
   window.addEventListener("load", () => Lightense(".prose img:not(.no-lightense)", { background: 'rgba(43, 43, 43, 0.19)' }));
 }
@@ -243,25 +337,36 @@ function enableReaction() {
   init();
 }
 
-function enableBackLink() {
-  const backLink = document.querySelector('#back-link');
-  if (!backLink) return;
-  backLink.addEventListener('click', (e) => {
-    if (document.referrer && location.href.startsWith(document.referrer) && !location.hash) {
-      e.preventDefault();
-      history.back();
-    }
+function enableNavMenu() {
+  const header = document.querySelector('.site-header');
+  const toggle = document.querySelector('#nav-toggle');
+  const nav = document.querySelector('#site-nav');
+  if (!header || !toggle || !nav) return;
+  toggle.hidden = false;
+  header.classList.add('js-nav');
+  const setOpen = (open) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('open', open);
+  };
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
+    setOpen(false);
+    toggle.focus();
   });
 }
 
 enableThemeToggle();
 enablePrerender();
 enableRssMask();
-enableBackLink();
+enableNavMenu();
 if (document.body.classList.contains('post')) {
   enableOutdateAlert();
   addBackToTopBtn();
   enableTocTooltip();
+  enableTocHighlight();
+  enableReadingProgress();
+  enableFootnotePopup();
 }
 if (document.querySelector('.prose')) {
   addCopyBtns();

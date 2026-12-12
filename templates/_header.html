@@ -1,0 +1,28 @@
+<header class="site-header">
+  <a class="site-name instant" href="{{ get_url(path='/') }}">{{ config.extra.id }}</a>
+  <nav id="site-nav" aria-label="Main">
+    <ul>
+      {% for item in config.extra.sections %}
+      <li>
+        {% if item.is_external %}
+        <a href="{{ item.path }}" target="_blank" rel="noreferrer noopener">{{ item.name }}</a>
+        {% else %}
+        <a class="instant" href="{{ get_url(path=item.path) }}"{% if current_path is defined and current_path is starting_with(item.path) %} aria-current="page"{% endif %}>{{ item.name }}</a>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <div class="site-actions">
+    {% if not config.extra.force_theme %}
+    {% set moon_icon = load_data(path="icon/moon.svg") %}
+    {% set sun_icon = load_data(path="icon/sun.svg") %}
+    <button id="theme-toggle" aria-label="theme switch">
+      <span class="moon-icon">{{ moon_icon | safe }}</span>
+      <span class="sun-icon">{{ sun_icon | safe }}</span>
+    </button>
+    {% endif %}
+    {% set menu_icon = load_data(path="icon/menu.svg") %}
+    <button id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" hidden>{{ menu_icon | safe }}</button>
+  </div>
+</header>

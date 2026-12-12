@@ -4,7 +4,6 @@ date = 2026-10-29
 # updated =
 description = "Git の Author は自己申告にすぎず，誰でも他人になりすましてコミットできます．コミット偽造の仕組みと，コミット署名で防げること・防げないことをまとめます．"
 [taxonomies]
-categories = ["__02__Security"]
 tags = ["gnupg", "yubikey"]
 [extra]
 lang = "ja"
