@@ -14,6 +14,7 @@ subtitle = "How I use Obsidian"
 「素描き」と言います．線だけで描いた下絵のこと．色を塗らない絵を指します．
 
 > 素描(そびょう、すがき)、デッサン(フランス語: dessin)、ドローイング(英語: drawing)とは、物体の形体、明暗などを平面に描画する美術の制作技法、過程、あるいは作品のこと。
+>
 > [素描 - Wikipedia](https://ja.wikipedia.org/wiki/素描)
 
 ----
